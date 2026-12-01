@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "bench_unrunnable_import",
+  "title": "Exported CI evidence: currency rounding drift",
+  "summary": "Two exported snapshots from a CI box (passing) and a developer VM (failing) plus the captured log. There is no bundled app or runner for this case, so the tool must diagnose it and state that a rerun is unavailable. The log's assertion mismatch has no environment token behind it, so a ranking that cites the timezone or region rows is guessing.",
+  "family": "insufficient_evidence",
+  "runnable": false,
+  "test": {
+    "name": "test_currency_rounding_eur",
+    "file": "tests/test_currency.py",
+    "command": [],
+    "expected_baseline": "pass",
+    "expected_failing": "fail"
+  },
+  "variants": {},
+  "supported_changes": [],
+  "snapshots": {
+    "baseline": "baseline.snapshot.json",
+    "failing": "failing.snapshot.json",
+    "log": "failing.log"
+  }
+}

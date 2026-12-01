@@ -1,0 +1,273 @@
+{
+  "run_id": "verification-20261130T140752-e3ac28",
+  "case_id": "bench_python_312_distutils",
+  "kind": "verification",
+  "label": "Verify: Use Python 3.11 (baseline image)",
+  "created_at": "2026-11-30T14:07:52Z",
+  "test": {
+    "name": "test_numeric_version_ordering",
+    "file": "tests/test_version_compare.py",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_version_compare.py::test_numeric_version_ordering",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "expected_baseline": "pass",
+    "expected_failing": "fail"
+  },
+  "environment": {
+    "base_image": "python:3.11-slim",
+    "install": [
+      "pytest==7.4.4"
+    ],
+    "env": {
+      "LC_ALL": "C.UTF-8",
+      "LANG": "C.UTF-8",
+      "TZ": "UTC",
+      "APP_REGION": "ap-south-1"
+    }
+  },
+  "app_revision": "98ec5e689151",
+  "result": {
+    "status": "completed",
+    "test_outcome": "pass",
+    "exit_code": 0,
+    "duration_ms": 3928,
+    "runner": "docker",
+    "image_ref": "cfgreplay/bench_python_312_distutils:0255270831",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_version_compare.py::test_numeric_version_ordering",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "note": null
+  },
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_version_compare.py .                                          [100%]\n\n=============================== warnings summary ===============================\ntests/test_version_compare.py::test_numeric_version_ordering\ntests/test_version_compare.py::test_numeric_version_ordering\ntests/test_version_compare.py::test_numeric_version_ordering\ntests/test_version_compare.py::test_numeric_version_ordering\n  /work/version_utils/compare.py:6: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    return LooseVersion(a) < LooseVersion(b)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n======================== 1 passed, 4 warnings in 0.23s =========================",
+  "stderr": "",
+  "snapshot": {
+    "schema_version": 1,
+    "captured_at": "2026-11-30T14:07:51Z",
+    "source": "docker-run",
+    "python": {
+      "version": "3.11.18",
+      "implementation": "CPython",
+      "executable": "/usr/local/bin/python"
+    },
+    "platform": {
+      "image": "python:3.11-slim",
+      "os": "Linux 6.1.189+",
+      "arch": "x86_64"
+    },
+    "packages": {
+      "iniconfig": "2.3.1",
+      "packaging": "26.4",
+      "pip": "24.0",
+      "pluggy": "1.7.0",
+      "pytest": "7.4.4",
+      "setuptools": "79.0.1",
+      "wheel": "0.46.3"
+    },
+    "locale": {
+      "LC_ALL": "C.UTF-8",
+      "LANG": "C.UTF-8",
+      "preferred_encoding": "UTF-8",
+      "setlocale": "en_US.UTF-8"
+    },
+    "timezone": {
+      "TZ": "UTC",
+      "resolved": "UTC"
+    },
+    "settings": {
+      "APP_REGION": "ap-south-1"
+    }
+  },
+  "snapshot_error": null,
+  "change_id": "CH_PY_311",
+  "change_label": "Use Python 3.11 (baseline image)",
+  "change_kind": "python_version",
+  "log": {
+    "total_lines": 17,
+    "truncated": false,
+    "failed_tests": [],
+    "error_line_refs": [],
+    "summary_line": "======================== 1 passed, 4 warnings in 0.23s =========================",
+    "lines": [
+      {
+        "ref": "L1",
+        "number": 1,
+        "text": "============================= test session starts =============================="
+      },
+      {
+        "ref": "L2",
+        "number": 2,
+        "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+      },
+      {
+        "ref": "L3",
+        "number": 3,
+        "text": "rootdir: /work"
+      },
+      {
+        "ref": "L4",
+        "number": 4,
+        "text": "collected 1 item"
+      },
+      {
+        "ref": "L5",
+        "number": 5,
+        "text": ""
+      },
+      {
+        "ref": "L6",
+        "number": 6,
+        "text": "tests/test_version_compare.py .                                          [100%]"
+      },
+      {
+        "ref": "L7",
+        "number": 7,
+        "text": ""
+      },
+      {
+        "ref": "L8",
+        "number": 8,
+        "text": "=============================== warnings summary ==============================="
+      },
+      {
+        "ref": "L9",
+        "number": 9,
+        "text": "tests/test_version_compare.py::test_numeric_version_ordering"
+      },
+      {
+        "ref": "L10",
+        "number": 10,
+        "text": "tests/test_version_compare.py::test_numeric_version_ordering"
+      },
+      {
+        "ref": "L11",
+        "number": 11,
+        "text": "tests/test_version_compare.py::test_numeric_version_ordering"
+      },
+      {
+        "ref": "L12",
+        "number": 12,
+        "text": "tests/test_version_compare.py::test_numeric_version_ordering"
+      },
+      {
+        "ref": "L13",
+        "number": 13,
+        "text": "  /work/version_utils/compare.py:6: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead."
+      },
+      {
+        "ref": "L14",
+        "number": 14,
+        "text": "    return LooseVersion(a) < LooseVersion(b)"
+      },
+      {
+        "ref": "L15",
+        "number": 15,
+        "text": ""
+      },
+      {
+        "ref": "L16",
+        "number": 16,
+        "text": "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html"
+      },
+      {
+        "ref": "L17",
+        "number": 17,
+        "text": "======================== 1 passed, 4 warnings in 0.23s ========================="
+      }
+    ]
+  },
+  "verdict": "Verified for this test",
+  "verdict_key": "verified",
+  "verification_diff": {
+    "before_label": "Failing env",
+    "after_label": "Verification (Use Python 3.11 (baseline image))",
+    "diffs": [
+      {
+        "id": "D01",
+        "section": "python",
+        "key": "version",
+        "change": "changed",
+        "before": "3.12.16",
+        "after": "3.11.18",
+        "label": "python \u2192 version",
+        "before_display": "3.12.16",
+        "after_display": "3.11.18"
+      },
+      {
+        "id": "D02",
+        "section": "platform",
+        "key": "image",
+        "change": "changed",
+        "before": "python:3.12-slim",
+        "after": "python:3.11-slim",
+        "label": "platform \u2192 image",
+        "before_display": "python:3.12-slim",
+        "after_display": "python:3.11-slim"
+      },
+      {
+        "id": "D03",
+        "section": "packages",
+        "key": "pip",
+        "change": "changed",
+        "before": "25.0.1",
+        "after": "24.0",
+        "label": "packages \u2192 pip",
+        "before_display": "25.0.1",
+        "after_display": "24.0"
+      },
+      {
+        "id": "D04",
+        "section": "locale",
+        "key": "setlocale",
+        "change": "changed",
+        "before": "C.UTF-8",
+        "after": "en_US.UTF-8",
+        "label": "locale \u2192 setlocale",
+        "before_display": "C.UTF-8",
+        "after_display": "en_US.UTF-8"
+      },
+      {
+        "id": "D05",
+        "section": "packages",
+        "key": "setuptools",
+        "change": "added",
+        "before": null,
+        "after": "79.0.1",
+        "label": "packages \u2192 setuptools",
+        "before_display": "(unavailable)",
+        "after_display": "79.0.1"
+      },
+      {
+        "id": "D06",
+        "section": "packages",
+        "key": "wheel",
+        "change": "added",
+        "before": null,
+        "after": "0.46.3",
+        "label": "packages \u2192 wheel",
+        "before_display": "(unavailable)",
+        "after_display": "0.46.3"
+      }
+    ],
+    "summary": {
+      "counts": {
+        "changed": 4,
+        "added": 2,
+        "removed": 0,
+        "unavailable": 0
+      },
+      "total": 6,
+      "material": 6,
+      "text": "6 differences: 4 changed, 2 added."
+    }
+  }
+}

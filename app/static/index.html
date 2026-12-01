@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Config Replay — why does this test pass there and fail here?</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2.5" y="3.5" width="19" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M6.5 8.5h4M6.5 12h7M6.5 15.5h5M15.5 8.5l2.5 2.5-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">Config&nbsp;Replay</span>
+      <span class="brand-tag">environment forensics for Python tests</span>
+    </div>
+    <div class="topbar-actions">
+      <span id="runner-pill" class="pill pill-muted" title="Docker runner status">checking runner…</span>
+      <span id="ai-pill" class="pill pill-muted" title="AI provider status">checking AI…</span>
+      <button id="btn-load-demo" class="btn btn-primary">▶ Load demo case</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner hidden" role="status"></div>
+
+  <main>
+    <!-- ============================== LANDING ============================= -->
+    <section id="landing" class="landing">
+      <div class="landing-copy">
+        <h1>Why does this test pass in one environment and fail in another?</h1>
+        <p class="lede">
+          Pick a known-good environment, a failing environment and a test. Config Replay shows the
+          exact differences, ranks likely causes with citations, and reruns the same test after
+          one targeted change — in Docker, against the same application revision.
+        </p>
+        <div class="landing-actions">
+          <button class="btn btn-primary btn-lg" id="btn-load-demo-2">▶ Load demo case</button>
+          <button class="btn btn-lg" id="btn-open-import">Import snapshots + log</button>
+        </div>
+        <p class="hint">No setup needed — the demo case ships with real captured runs.</p>
+      </div>
+      <div class="landing-cases">
+        <div class="panel-head"><h2>Case library</h2><span id="case-count" class="muted"></span></div>
+        <div id="case-list" class="case-list"><div class="skeleton">Loading cases…</div></div>
+      </div>
+    </section>
+
+    <!-- ============================== WORKSPACE ========================== -->
+    <section id="workspace" class="hidden">
+      <div class="case-header">
+        <div>
+          <div class="eyebrow"><span id="case-family" class="tag"></span><span id="case-id" class="muted mono"></span></div>
+          <h1 id="case-title">…</h1>
+          <p id="case-summary" class="muted"></p>
+        </div>
+        <div class="case-header-actions">
+          <button class="btn" id="btn-recapture" title="Capture baseline + failing env again with real Docker runs">↻ Re-capture</button>
+          <button class="btn" id="btn-back">All cases</button>
+        </div>
+      </div>
+
+      <div id="test-strip" class="test-strip"></div>
+
+      <div class="grid-main">
+        <!-- LEFT: diff -->
+        <section class="panel" id="panel-diff">
+          <div class="panel-head">
+            <h2>Environment differences</h2>
+            <span id="diff-summary" class="muted"></span>
+          </div>
+          <div id="diff-table-wrap"><div class="skeleton">No capture loaded.</div></div>
+        </section>
+
+        <!-- RIGHT: diagnosis -->
+        <section class="panel" id="panel-diagnosis">
+          <div class="panel-head">
+            <h2>Ranked hypotheses</h2>
+            <div class="seg" id="diag-tabs">
+              <button data-mode="heuristic" class="seg-btn">Non-AI baseline</button>
+              <button data-mode="ai" class="seg-btn">AI diagnosis</button>
+            </div>
+          </div>
+          <div id="ai-status" class="ai-status"></div>
+          <div id="hypotheses"><div class="skeleton">Diagnose the case to see hypotheses.</div></div>
+          <div class="panel-foot">
+            <button class="btn btn-primary" id="btn-diagnose">Diagnose with AI</button>
+            <span class="muted small" id="diagnose-hint"></span>
+          </div>
+        </section>
+      </div>
+
+      <!-- RUNS -->
+      <section class="panel" id="panel-runs">
+        <div class="panel-head">
+          <h2>Test runs</h2>
+          <span class="muted small">Baseline and failing runs are captured environments. Verification runs apply exactly one supported change to a copy of the failing env.</span>
+        </div>
+        <div id="run-columns" class="run-columns"></div>
+        <div id="run-history" class="run-history"></div>
+        <div id="verify-controls" class="verify-controls"></div>
+        <div id="verification-diff"></div>
+      </section>
+
+      <!-- LOGS -->
+      <section class="panel" id="panel-logs">
+        <details id="logs-details">
+          <summary>
+            <span class="panel-head-inline"><h2>Raw logs</h2><span class="muted small">numbered, stable references (L01, L02 …) — click a reference to jump</span></span>
+          </summary>
+          <div id="log-tabs" class="log-tabs"></div>
+          <div id="log-view" class="log-view mono"></div>
+        </details>
+      </section>
+    </section>
+
+    <!-- ============================== IMPORT ============================= -->
+    <section id="import" class="hidden">
+      <div class="case-header">
+        <div>
+          <div class="eyebrow"><span class="tag">Import</span></div>
+          <h1>Diagnose imported evidence</h1>
+          <p class="muted">Paste two snapshots and a failing log. Imported evidence is analysed but never executed — reruns are unavailable for imported cases.</p>
+        </div>
+        <button class="btn" id="btn-import-back">All cases</button>
+      </div>
+      <div class="panel">
+        <div class="import-grid">
+          <label>Baseline snapshot (JSON)
+            <textarea id="imp-baseline" spellcheck="false" rows="12"></textarea>
+          </label>
+          <label>Failing snapshot (JSON)
+            <textarea id="imp-failing" spellcheck="false" rows="12"></textarea>
+          </label>
+        </div>
+        <label class="full">Failing test log
+          <textarea id="imp-log" spellcheck="false" rows="8"></textarea>
+        </label>
+        <div class="import-actions">
+          <button class="btn btn-primary" id="btn-import-run">Analyse imported evidence</button>
+          <button class="btn" id="btn-import-fill">Fill with sample data</button>
+          <span id="import-error" class="error-text"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Config Replay · AI Vibeathon 2026 · Python only · local Docker runner</span>
+    <span class="mono small" id="footer-status"></span>
+  </footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

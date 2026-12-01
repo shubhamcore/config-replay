@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+data/runner-work/
+benchmark/results/*.tmp
+
+.env
+.env.local
+
+.env.*
+!.env.example
+.venv/
+.pytest_cache/
+.docker/
+*.gguf
+benchmark/captures/runner-work/

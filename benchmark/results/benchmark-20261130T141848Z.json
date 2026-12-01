@@ -1,0 +1,769 @@
+{
+  "stamp": "20261130T141848Z",
+  "runner": {
+    "available": true,
+    "reason": "docker server 26.1.5+dfsg1"
+  },
+  "ai_configured": false,
+  "verify_requested": true,
+  "results": [
+    {
+      "case_id": "hero_httpx_proxies",
+      "family": "dependency",
+      "title": "Nightly report client: proxy option rejected",
+      "known_cause": true,
+      "insufficient_evidence": false,
+      "expected_change_id": "CH_PIN_HTTPX_027",
+      "diff_count": 5,
+      "diff_ids": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05"
+      ],
+      "heuristic": {
+        "insufficient_evidence": false,
+        "hypotheses": [
+          {
+            "evidence_diff_ids": [
+              "D01"
+            ],
+            "proposed_change_id": "CH_PIN_HTTPX_027",
+            "score": 5
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true,
+          "count": 1
+        },
+        "scores": [
+          {
+            "diff_id": "D01",
+            "score": 5,
+            "matched": [
+              "0.28",
+              "0.28.1",
+              "httpx"
+            ]
+          },
+          {
+            "diff_id": "D05",
+            "score": 0,
+            "matched": []
+          },
+          {
+            "diff_id": "D02",
+            "score": 0,
+            "matched": []
+          },
+          {
+            "diff_id": "D03",
+            "score": 0,
+            "matched": []
+          },
+          {
+            "diff_id": "D04",
+            "score": 0,
+            "matched": []
+          }
+        ]
+      },
+      "ai": null,
+      "verification": {
+        "change_id": "CH_PIN_HTTPX_027",
+        "chosen_by": "heuristic",
+        "verdict_key": "verified",
+        "verdict": "Verified for this test",
+        "exit_code": 0,
+        "is_expected_change": true
+      }
+    },
+    {
+      "case_id": "bench_added_dep",
+      "family": "dependency",
+      "title": "Archive reader: baseline carries an extra pinned dependency",
+      "known_cause": true,
+      "insufficient_evidence": false,
+      "expected_change_id": "CH_PIN_ZSTD",
+      "diff_count": 2,
+      "diff_ids": [
+        "D01",
+        "D02"
+      ],
+      "heuristic": {
+        "insufficient_evidence": false,
+        "hypotheses": [
+          {
+            "evidence_diff_ids": [
+              "D02"
+            ],
+            "proposed_change_id": "CH_PIN_ZSTD",
+            "score": 1
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true,
+          "count": 1
+        },
+        "scores": [
+          {
+            "diff_id": "D02",
+            "score": 1,
+            "matched": [
+              "zstandard"
+            ]
+          },
+          {
+            "diff_id": "D01",
+            "score": 0,
+            "matched": []
+          }
+        ]
+      },
+      "ai": null,
+      "verification": {
+        "change_id": "CH_PIN_ZSTD",
+        "chosen_by": "heuristic",
+        "verdict_key": "verified",
+        "verdict": "Verified for this test",
+        "exit_code": 0,
+        "is_expected_change": true
+      }
+    },
+    {
+      "case_id": "bench_insufficient",
+      "family": "insufficient_evidence",
+      "title": "Invoice splitter: rounding bug, environment looks clean",
+      "known_cause": false,
+      "insufficient_evidence": true,
+      "expected_change_id": null,
+      "diff_count": 0,
+      "diff_ids": [],
+      "heuristic": {
+        "insufficient_evidence": true,
+        "hypotheses": [],
+        "ranking": {
+          "top1": false,
+          "top3": false,
+          "count": 0
+        },
+        "scores": []
+      },
+      "ai": null,
+      "verification": {
+        "irrelevant_change_checks": [
+          {
+            "change_id": "CH_TZ_UTC",
+            "verdict_key": "still_fails"
+          },
+          {
+            "change_id": "CH_REGION_US",
+            "verdict_key": "still_fails"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "bench_locale_collation",
+      "family": "locale",
+      "title": "Index sorter: locale unavailable",
+      "known_cause": true,
+      "insufficient_evidence": false,
+      "expected_change_id": "CH_LC_C",
+      "diff_count": 3,
+      "diff_ids": [
+        "D01",
+        "D02",
+        "D03"
+      ],
+      "heuristic": {
+        "insufficient_evidence": false,
+        "hypotheses": [
+          {
+            "evidence_diff_ids": [
+              "D02"
+            ],
+            "proposed_change_id": "CH_LC_C",
+            "score": 2
+          },
+          {
+            "evidence_diff_ids": [
+              "D01"
+            ],
+            "proposed_change_id": null,
+            "score": 1
+          },
+          {
+            "evidence_diff_ids": [
+              "D03"
+            ],
+            "proposed_change_id": null,
+            "score": 1
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true,
+          "count": 3
+        },
+        "scores": [
+          {
+            "diff_id": "D02",
+            "score": 2,
+            "matched": [
+              "de_de.utf_8",
+              "lc_all"
+            ]
+          },
+          {
+            "diff_id": "D01",
+            "score": 1,
+            "matched": [
+              "de_de.utf_8"
+            ]
+          },
+          {
+            "diff_id": "D03",
+            "score": 1,
+            "matched": [
+              "setlocale"
+            ]
+          }
+        ]
+      },
+      "ai": null,
+      "verification": {
+        "change_id": "CH_LC_C",
+        "chosen_by": "heuristic",
+        "verdict_key": "verified",
+        "verdict": "Verified for this test",
+        "exit_code": 0,
+        "is_expected_change": true
+      }
+    },
+    {
+      "case_id": "bench_missing_setting",
+      "family": "settings",
+      "title": "Tenant loader: APP_API_BASE missing in failing env",
+      "known_cause": true,
+      "insufficient_evidence": false,
+      "expected_change_id": "CH_SET_API_BASE",
+      "diff_count": 1,
+      "diff_ids": [
+        "D01"
+      ],
+      "heuristic": {
+        "insufficient_evidence": false,
+        "hypotheses": [
+          {
+            "evidence_diff_ids": [
+              "D01"
+            ],
+            "proposed_change_id": "CH_SET_API_BASE",
+            "score": 2
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true,
+          "count": 1
+        },
+        "scores": [
+          {
+            "diff_id": "D01",
+            "score": 2,
+            "matched": [
+              "app_api_base",
+              "https"
+            ]
+          }
+        ]
+      },
+      "ai": null,
+      "verification": {
+        "change_id": "CH_SET_API_BASE",
+        "chosen_by": "heuristic",
+        "verdict_key": "verified",
+        "verdict": "Verified for this test",
+        "exit_code": 0,
+        "is_expected_change": true
+      }
+    },
+    {
+      "case_id": "bench_packaging_legacy",
+      "family": "dependency",
+      "title": "Release gate: LegacyVersion import broken",
+      "known_cause": true,
+      "insufficient_evidence": false,
+      "expected_change_id": "CH_PIN_PACKAGING_213",
+      "diff_count": 4,
+      "diff_ids": [
+        "D01",
+        "D02",
+        "D03",
+        "D04"
+      ],
+      "heuristic": {
+        "insufficient_evidence": false,
+        "hypotheses": [
+          {
+            "evidence_diff_ids": [
+              "D01"
+            ],
+            "proposed_change_id": "CH_PIN_PACKAGING_213",
+            "score": 1
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true,
+          "count": 1
+        },
+        "scores": [
+          {
+            "diff_id": "D01",
+            "score": 1,
+            "matched": [
+              "packaging"
+            ]
+          },
+          {
+            "diff_id": "D04",
+            "score": 0,
+            "matched": []
+          },
+          {
+            "diff_id": "D02",
+            "score": 0,
+            "matched": []
+          },
+          {
+            "diff_id": "D03",
+            "score": 0,
+            "matched": []
+          }
+        ]
+      },
+      "ai": null,
+      "verification": {
+        "change_id": "CH_PIN_PACKAGING_213",
+        "chosen_by": "heuristic",
+        "verdict_key": "verified",
+        "verdict": "Verified for this test",
+        "exit_code": 0,
+        "is_expected_change": true
+      }
+    },
+    {
+      "case_id": "bench_pytest8_warns",
+      "family": "dependency",
+      "title": "Warning audit: pytest.warns(None) removed in pytest 8",
+      "known_cause": true,
+      "insufficient_evidence": false,
+      "expected_change_id": "CH_PIN_PYTEST_7",
+      "diff_count": 3,
+      "diff_ids": [
+        "D01",
+        "D02",
+        "D03"
+      ],
+      "heuristic": {
+        "insufficient_evidence": true,
+        "hypotheses": [],
+        "ranking": {
+          "top1": false,
+          "top3": false,
+          "count": 0
+        },
+        "scores": [
+          {
+            "diff_id": "D01",
+            "score": 0,
+            "matched": []
+          },
+          {
+            "diff_id": "D02",
+            "score": 0,
+            "matched": []
+          },
+          {
+            "diff_id": "D03",
+            "score": 0,
+            "matched": []
+          }
+        ]
+      },
+      "ai": null,
+      "verification": {
+        "change_id": null,
+        "verdict_key": "no_suggestion",
+        "verdict": "No change suggested"
+      }
+    },
+    {
+      "case_id": "bench_python_312_distutils",
+      "family": "python_version",
+      "title": "Artifact index: distutils removed in Python 3.12",
+      "known_cause": true,
+      "insufficient_evidence": false,
+      "expected_change_id": "CH_PY_311",
+      "diff_count": 7,
+      "diff_ids": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07"
+      ],
+      "heuristic": {
+        "insufficient_evidence": false,
+        "hypotheses": [
+          {
+            "evidence_diff_ids": [
+              "D01"
+            ],
+            "proposed_change_id": "CH_PY_311",
+            "score": 4
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true,
+          "count": 1
+        },
+        "scores": [
+          {
+            "diff_id": "D01",
+            "score": 4,
+            "matched": [
+              "3.12",
+              "3.12.16"
+            ]
+          },
+          {
+            "diff_id": "D02",
+            "score": 0,
+            "matched": []
+          },
+          {
+            "diff_id": "D03",
+            "score": 0,
+            "matched": []
+          },
+          {
+            "diff_id": "D06",
+            "score": 0,
+            "matched": []
+          },
+          {
+            "diff_id": "D07",
+            "score": 0,
+            "matched": []
+          },
+          {
+            "diff_id": "D04",
+            "score": 0,
+            "matched": []
+          },
+          {
+            "diff_id": "D05",
+            "score": 0,
+            "matched": []
+          }
+        ]
+      },
+      "ai": null,
+      "verification": {
+        "change_id": "CH_PY_311",
+        "chosen_by": "heuristic",
+        "verdict_key": "verified",
+        "verdict": "Verified for this test",
+        "exit_code": 0,
+        "is_expected_change": true
+      }
+    },
+    {
+      "case_id": "bench_python_39_union",
+      "family": "python_version",
+      "title": "Ingest pipeline: PEP 604 annotation on Python 3.9",
+      "known_cause": true,
+      "insufficient_evidence": false,
+      "expected_change_id": "CH_PY_310",
+      "diff_count": 6,
+      "diff_ids": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06"
+      ],
+      "heuristic": {
+        "insufficient_evidence": false,
+        "hypotheses": [
+          {
+            "evidence_diff_ids": [
+              "D01"
+            ],
+            "proposed_change_id": "CH_PY_310",
+            "score": 4
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true,
+          "count": 1
+        },
+        "scores": [
+          {
+            "diff_id": "D01",
+            "score": 4,
+            "matched": [
+              "3.9",
+              "3.9.25"
+            ]
+          },
+          {
+            "diff_id": "D02",
+            "score": 0,
+            "matched": []
+          },
+          {
+            "diff_id": "D03",
+            "score": 0,
+            "matched": []
+          },
+          {
+            "diff_id": "D04",
+            "score": 0,
+            "matched": []
+          },
+          {
+            "diff_id": "D05",
+            "score": 0,
+            "matched": []
+          },
+          {
+            "diff_id": "D06",
+            "score": 0,
+            "matched": []
+          }
+        ]
+      },
+      "ai": null,
+      "verification": {
+        "change_id": "CH_PY_310",
+        "chosen_by": "heuristic",
+        "verdict_key": "verified",
+        "verdict": "Verified for this test",
+        "exit_code": 0,
+        "is_expected_change": true
+      }
+    },
+    {
+      "case_id": "bench_timezone_report",
+      "family": "timezone",
+      "title": "Daily report: local timezone shifts the day boundary",
+      "known_cause": true,
+      "insufficient_evidence": false,
+      "expected_change_id": "CH_TZ_UTC",
+      "diff_count": 2,
+      "diff_ids": [
+        "D01",
+        "D02"
+      ],
+      "heuristic": {
+        "insufficient_evidence": false,
+        "hypotheses": [
+          {
+            "evidence_diff_ids": [
+              "D01"
+            ],
+            "proposed_change_id": "CH_TZ_UTC",
+            "score": 3
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true,
+          "count": 1
+        },
+        "scores": [
+          {
+            "diff_id": "D01",
+            "score": 3,
+            "matched": [
+              "america",
+              "los_angeles",
+              "tz"
+            ]
+          },
+          {
+            "diff_id": "D02",
+            "score": 0,
+            "matched": []
+          }
+        ]
+      },
+      "ai": null,
+      "verification": {
+        "change_id": "CH_TZ_UTC",
+        "chosen_by": "heuristic",
+        "verdict_key": "verified",
+        "verdict": "Verified for this test",
+        "exit_code": 0,
+        "is_expected_change": true
+      }
+    },
+    {
+      "case_id": "bench_unrunnable_import",
+      "family": "insufficient_evidence",
+      "title": "Exported CI evidence: currency rounding drift",
+      "known_cause": false,
+      "insufficient_evidence": true,
+      "expected_change_id": null,
+      "diff_count": 5,
+      "diff_ids": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05"
+      ],
+      "heuristic": {
+        "insufficient_evidence": true,
+        "hypotheses": [],
+        "ranking": {
+          "top1": false,
+          "top3": false,
+          "count": 0
+        },
+        "scores": [
+          {
+            "diff_id": "D01",
+            "score": 0,
+            "matched": []
+          },
+          {
+            "diff_id": "D02",
+            "score": 0,
+            "matched": []
+          },
+          {
+            "diff_id": "D03",
+            "score": 0,
+            "matched": []
+          },
+          {
+            "diff_id": "D04",
+            "score": 0,
+            "matched": []
+          },
+          {
+            "diff_id": "D05",
+            "score": 0,
+            "matched": []
+          }
+        ]
+      },
+      "ai": null
+    },
+    {
+      "case_id": "bench_urllib3_retry",
+      "family": "dependency",
+      "title": "Fetch queue: retry whitelist missing",
+      "known_cause": true,
+      "insufficient_evidence": false,
+      "expected_change_id": "CH_PIN_URLLIB3_126",
+      "diff_count": 2,
+      "diff_ids": [
+        "D01",
+        "D02"
+      ],
+      "heuristic": {
+        "insufficient_evidence": false,
+        "hypotheses": [
+          {
+            "evidence_diff_ids": [
+              "D01"
+            ],
+            "proposed_change_id": "CH_PIN_URLLIB3_126",
+            "score": 5
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true,
+          "count": 1
+        },
+        "scores": [
+          {
+            "diff_id": "D01",
+            "score": 5,
+            "matched": [
+              "2.0",
+              "2.0.7",
+              "urllib3"
+            ]
+          },
+          {
+            "diff_id": "D02",
+            "score": 0,
+            "matched": []
+          }
+        ]
+      },
+      "ai": null,
+      "verification": {
+        "change_id": "CH_PIN_URLLIB3_126",
+        "chosen_by": "heuristic",
+        "verdict_key": "verified",
+        "verdict": "Verified for this test",
+        "exit_code": 0,
+        "is_expected_change": true
+      }
+    }
+  ],
+  "aggregate": {
+    "verification_requested": true,
+    "case_counts": {
+      "total": 12,
+      "known_cause": 10,
+      "insufficient_evidence": 2,
+      "errors": 0
+    },
+    "ai_model": null,
+    "heuristic": {
+      "top1_accuracy": 0.9,
+      "top3_accuracy": 0.9,
+      "top1": 9,
+      "top3": 9,
+      "evaluated": 10,
+      "abstained_on_insufficient": 2,
+      "insufficient_cases": 2
+    },
+    "ai": {
+      "requested": false,
+      "usable_abstention_cases": 0,
+      "top1_accuracy": null,
+      "top3_accuracy": null,
+      "top1": 0,
+      "top3": 0,
+      "evaluated": 0,
+      "abstained_on_insufficient": null
+    },
+    "verification": {
+      "runnable_with_suggestion": 9,
+      "passed_after_top_suggestion": 9,
+      "expected_change_runs": 9,
+      "expected_change_passes": 9,
+      "insufficient_case_change_checks": 2,
+      "insufficient_case_change_failures": 0
+    }
+  }
+}

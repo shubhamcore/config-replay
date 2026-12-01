@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "bench_packaging_legacy",
+  "title": "Release gate: LegacyVersion import broken",
+  "summary": "packaging 23.2 dropped LegacyVersion (removed in 22.0); the baseline pins packaging 21.3.",
+  "family": "dependency",
+  "runnable": true,
+  "test": {
+    "name": "test_legacy_version_string_is_recognised",
+    "file": "tests/test_version_gate.py",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_version_gate.py::test_legacy_version_string_is_recognised",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "expected_baseline": "pass",
+    "expected_failing": "fail"
+  },
+  "variants": {
+    "baseline": {
+      "base_image": "python:3.11-slim",
+      "install": [
+        "packaging==21.3",
+        "pytest==7.4.4"
+      ],
+      "env": {
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "TZ": "UTC",
+        "APP_REGION": "us-east-1"
+      }
+    },
+    "failing": {
+      "base_image": "python:3.11-slim",
+      "install": [
+        "packaging==23.2",
+        "pytest==7.4.4"
+      ],
+      "env": {
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "TZ": "Asia/Kolkata",
+        "APP_REGION": "us-east-1"
+      }
+    }
+  },
+  "supported_changes": [
+    {
+      "id": "CH_PIN_PACKAGING_213",
+      "kind": "package_pin",
+      "package": "packaging",
+      "version": "21.3",
+      "label": "Pin packaging to 21.3",
+      "rationale": "Restore LegacyVersion for the legacy gate.",
+      "target": {
+        "section": "packages",
+        "key": "packaging"
+      }
+    },
+    {
+      "id": "CH_TZ_UTC",
+      "kind": "env_var",
+      "env_key": "TZ",
+      "value": "UTC",
+      "label": "Set TZ=UTC",
+      "rationale": "Match the baseline timezone.",
+      "target": {
+        "section": "timezone",
+        "key": "TZ"
+      }
+    }
+  ]
+}

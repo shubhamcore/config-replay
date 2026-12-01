@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "bench_insufficient",
+  "title": "Invoice splitter: rounding bug, environment looks clean",
+  "summary": "A genuine Decimal rounding bug in the invoice splitter. The two environments are identical, so no environment difference can explain the failure; the tool must abstain.",
+  "family": "insufficient_evidence",
+  "runnable": true,
+  "test": {
+    "name": "test_split_sums_back_to_total",
+    "file": "tests/test_billing.py",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_billing.py::test_split_sums_back_to_total",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "expected_baseline": "fail",
+    "expected_failing": "fail"
+  },
+  "variants": {
+    "baseline": {
+      "base_image": "python:3.11-slim",
+      "install": [
+        "pytest==7.4.4"
+      ],
+      "env": {
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "TZ": "UTC",
+        "APP_REGION": "us-east-1"
+      }
+    },
+    "failing": {
+      "base_image": "python:3.11-slim",
+      "install": [
+        "pytest==7.4.4"
+      ],
+      "env": {
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "TZ": "UTC",
+        "APP_REGION": "us-east-1"
+      }
+    }
+  },
+  "supported_changes": [
+    {
+      "id": "CH_TZ_UTC",
+      "kind": "env_var",
+      "env_key": "TZ",
+      "value": "UTC",
+      "label": "Set TZ=UTC",
+      "rationale": "Match the baseline timezone (unrelated to this bug).",
+      "target": {
+        "section": "timezone",
+        "key": "TZ"
+      }
+    },
+    {
+      "id": "CH_REGION_US",
+      "kind": "env_var",
+      "env_key": "APP_REGION",
+      "value": "us-east-1",
+      "label": "Set APP_REGION=us-east-1",
+      "rationale": "Match the baseline region (unrelated to this bug).",
+      "target": {
+        "section": "settings",
+        "key": "APP_REGION"
+      }
+    }
+  ]
+}

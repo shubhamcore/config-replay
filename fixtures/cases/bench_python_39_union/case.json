@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "bench_python_39_union",
+  "title": "Ingest pipeline: PEP 604 annotation on Python 3.9",
+  "summary": "The failing environment runs Python 3.9, where the PEP 604 union annotation is evaluated at import time and raises TypeError; the baseline runs Python 3.10.",
+  "family": "python_version",
+  "runnable": true,
+  "test": {
+    "name": "test_parse_label_handles_missing_value",
+    "file": "tests/test_parse.py",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_parse.py::test_parse_label_handles_missing_value",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "expected_baseline": "pass",
+    "expected_failing": "fail"
+  },
+  "variants": {
+    "baseline": {
+      "base_image": "python:3.10-slim",
+      "install": [
+        "pytest==7.4.4"
+      ],
+      "env": {
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "TZ": "UTC",
+        "APP_RETRY_COUNT": "2"
+      }
+    },
+    "failing": {
+      "base_image": "python:3.9-slim",
+      "install": [
+        "pytest==7.4.4"
+      ],
+      "env": {
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "TZ": "UTC",
+        "APP_RETRY_COUNT": "3"
+      }
+    }
+  },
+  "supported_changes": [
+    {
+      "id": "CH_PY_310",
+      "kind": "python_version",
+      "base_image": "python:3.10-slim",
+      "label": "Use Python 3.10 (baseline image)",
+      "rationale": "Union type syntax requires 3.10+.",
+      "target": {
+        "section": "python",
+        "key": "version"
+      }
+    },
+    {
+      "id": "CH_RETRY_2",
+      "kind": "env_var",
+      "env_key": "APP_RETRY_COUNT",
+      "value": "2",
+      "label": "Set APP_RETRY_COUNT=2",
+      "rationale": "Match the baseline retry count.",
+      "target": {
+        "section": "settings",
+        "key": "APP_RETRY_COUNT"
+      }
+    }
+  ]
+}

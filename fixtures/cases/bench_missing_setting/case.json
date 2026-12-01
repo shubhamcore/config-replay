@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "bench_missing_setting",
+  "title": "Tenant loader: APP_API_BASE missing in failing env",
+  "summary": "The failing snapshot dropped the required APP_API_BASE application setting; the loader raises at runtime and the failure log names the missing variable.",
+  "family": "settings",
+  "runnable": true,
+  "test": {
+    "name": "test_api_base_is_https",
+    "file": "tests/test_config_loader.py",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_config_loader.py::test_api_base_is_https",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "expected_baseline": "pass",
+    "expected_failing": "fail"
+  },
+  "variants": {
+    "baseline": {
+      "base_image": "python:3.11-slim",
+      "install": [
+        "pytest==7.4.4"
+      ],
+      "env": {
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "TZ": "UTC",
+        "APP_API_BASE": "https://api.example.test",
+        "APP_REGION": "us-east-1"
+      }
+    },
+    "failing": {
+      "base_image": "python:3.11-slim",
+      "install": [
+        "pytest==7.4.4"
+      ],
+      "env": {
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "TZ": "UTC",
+        "APP_REGION": "us-east-1"
+      }
+    }
+  },
+  "supported_changes": [
+    {
+      "id": "CH_SET_API_BASE",
+      "kind": "env_var",
+      "env_key": "APP_API_BASE",
+      "value": "https://api.example.test",
+      "label": "Set APP_API_BASE=https://api.example.test",
+      "rationale": "Restore the setting the loader requires.",
+      "target": {
+        "section": "settings",
+        "key": "APP_API_BASE"
+      }
+    },
+    {
+      "id": "CH_TZ_UTC",
+      "kind": "env_var",
+      "env_key": "TZ",
+      "value": "UTC",
+      "label": "Set TZ=UTC",
+      "rationale": "Match the baseline timezone.",
+      "target": {
+        "section": "timezone",
+        "key": "TZ"
+      }
+    }
+  ]
+}

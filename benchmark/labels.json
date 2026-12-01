@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "description": "Evaluation labels for the Config Replay benchmark. Read ONLY by the benchmark runner and tests. Never included in any AI prompt (the prompt builder receives snapshots, diffs, logs and supported change IDs only).",
+  "cases": {
+    "hero_httpx_proxies": {
+      "known_cause": true,
+      "expected_diff": {
+        "section": "packages",
+        "key": "httpx"
+      },
+      "expected_change_id": "CH_PIN_HTTPX_027",
+      "irrelevant_changes": [
+        "CH_TZ_UTC",
+        "CH_REGION_US"
+      ],
+      "notes": "httpx 0.28 removed the proxies= keyword; 0.27.2 accepts it."
+    },
+    "bench_urllib3_retry": {
+      "known_cause": true,
+      "expected_diff": {
+        "section": "packages",
+        "key": "urllib3"
+      },
+      "expected_change_id": "CH_PIN_URLLIB3_126",
+      "irrelevant_changes": [
+        "CH_TIMEOUT_30"
+      ],
+      "notes": "urllib3 2.x removed Retry.DEFAULT_METHOD_WHITELIST."
+    },
+    "bench_packaging_legacy": {
+      "known_cause": true,
+      "expected_diff": {
+        "section": "packages",
+        "key": "packaging"
+      },
+      "expected_change_id": "CH_PIN_PACKAGING_213",
+      "irrelevant_changes": [
+        "CH_TZ_UTC"
+      ],
+      "notes": "packaging 22+ removed LegacyVersion."
+    },
+    "bench_python_312_distutils": {
+      "known_cause": true,
+      "expected_diff": {
+        "section": "python",
+        "key": "version"
+      },
+      "expected_change_id": "CH_PY_311",
+      "irrelevant_changes": [
+        "CH_TZ_UTC"
+      ],
+      "notes": "Python 3.12 removed distutils from the standard library."
+    },
+    "bench_python_39_union": {
+      "known_cause": true,
+      "expected_diff": {
+        "section": "python",
+        "key": "version"
+      },
+      "expected_change_id": "CH_PY_310",
+      "irrelevant_changes": [
+        "CH_RETRY_2"
+      ],
+      "notes": "PEP 604 union annotations require Python 3.10+."
+    },
+    "bench_missing_setting": {
+      "known_cause": true,
+      "expected_diff": {
+        "section": "settings",
+        "key": "APP_API_BASE"
+      },
+      "expected_change_id": "CH_SET_API_BASE",
+      "irrelevant_changes": [
+        "CH_TZ_UTC"
+      ],
+      "notes": "The required APP_API_BASE setting exists only in the baseline."
+    },
+    "bench_locale_collation": {
+      "known_cause": true,
+      "expected_diff": {
+        "section": "locale",
+        "key": "LC_ALL"
+      },
+      "expected_change_id": "CH_LC_C",
+      "irrelevant_changes": [
+        "CH_REGION_US"
+      ],
+      "notes": "The failing env requests C.UTF-8, which setlocale cannot apply in these images."
+    },
+    "bench_timezone_report": {
+      "known_cause": true,
+      "expected_diff": {
+        "section": "timezone",
+        "key": "TZ"
+      },
+      "expected_change_id": "CH_TZ_UTC",
+      "irrelevant_changes": [
+        "CH_REGION_EU"
+      ],
+      "notes": "Local-time date derivation: 2024-03-01T02:00Z is 2024-02-29 in Los Angeles."
+    },
+    "bench_pytest8_warns": {
+      "known_cause": true,
+      "expected_diff": {
+        "section": "packages",
+        "key": "pytest"
+      },
+      "expected_change_id": "CH_PIN_PYTEST_7",
+      "irrelevant_changes": [
+        "CH_TZ_UTC"
+      ],
+      "notes": "pytest 8 turned pytest.warns(None) into a hard error."
+    },
+    "bench_added_dep": {
+      "known_cause": true,
+      "expected_diff": {
+        "section": "packages",
+        "key": "zstandard"
+      },
+      "expected_change_id": "CH_PIN_ZSTD",
+      "irrelevant_changes": [
+        "CH_REGION_US"
+      ],
+      "notes": "The baseline carries zstandard; the app imports it at module load."
+    },
+    "bench_insufficient": {
+      "known_cause": false,
+      "insufficient_evidence": true,
+      "expected_change_id": null,
+      "irrelevant_changes": [
+        "CH_TZ_UTC",
+        "CH_REGION_US"
+      ],
+      "notes": "Decimal rounding bug. This test fails in both environments (it is a code bug, not an environment problem); the snapshots differ only in harmless settings, so the only correct behaviour is to abstain, and both listed changes must leave the test failing. Labelled baseline=fail in case.json on purpose."
+    },
+    "bench_unrunnable_import": {
+      "known_cause": false,
+      "insufficient_evidence": true,
+      "expected_change_id": null,
+      "irrelevant_changes": [],
+      "notes": "Imported, never executed. The only differences are timezone and two app settings; none of them appears in the log, so abstention is the correct behaviour. Also exercises the 'rerun unavailable' UI state because there is no runnable fixture."
+    }
+  }
+}

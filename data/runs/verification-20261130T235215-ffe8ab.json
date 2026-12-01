@@ -1,0 +1,193 @@
+{
+  "run_id": "verification-20261130T235215-ffe8ab",
+  "case_id": "bench_python_312_distutils",
+  "kind": "verification",
+  "label": "Verify: Use Python 3.11 (baseline image)",
+  "created_at": "2026-11-30T23:52:15Z",
+  "test": {
+    "name": "test_numeric_version_ordering",
+    "file": "tests/test_version_compare.py",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_version_compare.py::test_numeric_version_ordering",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "expected_baseline": "pass",
+    "expected_failing": "fail"
+  },
+  "environment": {
+    "base_image": "python:3.11-slim",
+    "install": [
+      "pytest==7.4.4"
+    ],
+    "env": {
+      "LC_ALL": "C.UTF-8",
+      "LANG": "C.UTF-8",
+      "TZ": "UTC",
+      "APP_REGION": "ap-south-1"
+    }
+  },
+  "app_revision": "98ec5e689151",
+  "result": {
+    "status": "completed",
+    "test_outcome": "pass",
+    "exit_code": 0,
+    "duration_ms": 1734,
+    "runner": "docker",
+    "image_ref": "cfgreplay/bench_python_312_distutils:0255270831",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_version_compare.py::test_numeric_version_ordering",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "note": null
+  },
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_version_compare.py .                                          [100%]\n\n=============================== warnings summary ===============================\ntests/test_version_compare.py::test_numeric_version_ordering\ntests/test_version_compare.py::test_numeric_version_ordering\ntests/test_version_compare.py::test_numeric_version_ordering\ntests/test_version_compare.py::test_numeric_version_ordering\n  /work/version_utils/compare.py:6: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    return LooseVersion(a) < LooseVersion(b)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n======================== 1 passed, 4 warnings in 0.35s =========================",
+  "stderr": "WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.",
+  "snapshot": {
+    "schema_version": 1,
+    "captured_at": "2026-11-30T23:52:14Z",
+    "source": "docker-run",
+    "python": {
+      "version": "3.11.18",
+      "implementation": "CPython",
+      "executable": "/usr/local/bin/python"
+    },
+    "platform": {
+      "image": "python:3.11-slim",
+      "os": "Linux 6.18.33.2-microsoft-standard-WSL2",
+      "arch": "x86_64"
+    },
+    "packages": {
+      "iniconfig": "2.3.1",
+      "packaging": "26.4",
+      "pip": "24.0",
+      "pluggy": "1.7.0",
+      "pytest": "7.4.4",
+      "setuptools": "79.0.1",
+      "wheel": "0.46.3"
+    },
+    "locale": {
+      "LC_ALL": "C.UTF-8",
+      "LANG": "C.UTF-8",
+      "preferred_encoding": "UTF-8",
+      "setlocale": "en_US.UTF-8"
+    },
+    "timezone": {
+      "TZ": "UTC",
+      "resolved": "UTC"
+    },
+    "settings": {
+      "APP_REGION": "ap-south-1"
+    }
+  },
+  "snapshot_error": null,
+  "change_id": "CH_PY_311",
+  "change_label": "Use Python 3.11 (baseline image)",
+  "change_kind": "python_version",
+  "log": {
+    "total_lines": 18,
+    "truncated": false,
+    "failed_tests": [],
+    "error_line_refs": [],
+    "summary_line": "======================== 1 passed, 4 warnings in 0.35s =========================",
+    "lines": [
+      {
+        "ref": "L1",
+        "number": 1,
+        "text": "============================= test session starts =============================="
+      },
+      {
+        "ref": "L2",
+        "number": 2,
+        "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+      },
+      {
+        "ref": "L3",
+        "number": 3,
+        "text": "rootdir: /work"
+      },
+      {
+        "ref": "L4",
+        "number": 4,
+        "text": "collected 1 item"
+      },
+      {
+        "ref": "L5",
+        "number": 5,
+        "text": ""
+      },
+      {
+        "ref": "L6",
+        "number": 6,
+        "text": "tests/test_version_compare.py .                                          [100%]"
+      },
+      {
+        "ref": "L7",
+        "number": 7,
+        "text": ""
+      },
+      {
+        "ref": "L8",
+        "number": 8,
+        "text": "=============================== warnings summary ==============================="
+      },
+      {
+        "ref": "L9",
+        "number": 9,
+        "text": "tests/test_version_compare.py::test_numeric_version_ordering"
+      },
+      {
+        "ref": "L10",
+        "number": 10,
+        "text": "tests/test_version_compare.py::test_numeric_version_ordering"
+      },
+      {
+        "ref": "L11",
+        "number": 11,
+        "text": "tests/test_version_compare.py::test_numeric_version_ordering"
+      },
+      {
+        "ref": "L12",
+        "number": 12,
+        "text": "tests/test_version_compare.py::test_numeric_version_ordering"
+      },
+      {
+        "ref": "L13",
+        "number": 13,
+        "text": "  /work/version_utils/compare.py:6: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead."
+      },
+      {
+        "ref": "L14",
+        "number": 14,
+        "text": "    return LooseVersion(a) < LooseVersion(b)"
+      },
+      {
+        "ref": "L15",
+        "number": 15,
+        "text": ""
+      },
+      {
+        "ref": "L16",
+        "number": 16,
+        "text": "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html"
+      },
+      {
+        "ref": "L17",
+        "number": 17,
+        "text": "======================== 1 passed, 4 warnings in 0.35s ========================="
+      },
+      {
+        "ref": "L18",
+        "number": 18,
+        "text": "WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap."
+      }
+    ]
+  }
+}

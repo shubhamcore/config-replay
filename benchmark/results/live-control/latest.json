@@ -1,0 +1,69 @@
+{
+  "stamp": "20261130T235542Z",
+  "runner": {
+    "available": true,
+    "reason": "docker server 29.1.3"
+  },
+  "ai_configured": false,
+  "verify_requested": true,
+  "results": [
+    {
+      "case_id": "bench_insufficient",
+      "family": "insufficient_evidence",
+      "known_cause": false,
+      "runnable": true,
+      "expected_change_id": null,
+      "diff_count": 0,
+      "capture_ids": {
+        "baseline": "baseline-20261130T235517-ac9aa2",
+        "failing": "failing-20261130T235524-34263d"
+      },
+      "heuristic": {
+        "status": "ok",
+        "reason": "No difference row shares any token with the failure output (threshold 1).",
+        "hypotheses": [],
+        "ranking": null,
+        "abstained": true,
+        "verification": null
+      },
+      "control_checks": [
+        {
+          "change_id": "CH_TZ_UTC",
+          "verdict": "still_fails",
+          "run_id": "verification-20261130T235534-348822",
+          "exit_code": 1
+        },
+        {
+          "change_id": "CH_REGION_US",
+          "verdict": "still_fails",
+          "run_id": "verification-20261130T235542-a32fdd",
+          "exit_code": 1
+        }
+      ]
+    }
+  ],
+  "aggregate": {
+    "cases": 1,
+    "known": 0,
+    "unknown": 1,
+    "errors": 0,
+    "model": null,
+    "heuristic": {
+      "top1": 0,
+      "top3": 0,
+      "evaluated": 0,
+      "abstained": 1,
+      "abstention_evaluated": 1,
+      "rerun_eligible": 0,
+      "suggested": 0,
+      "passed": 0,
+      "still_fails": 0,
+      "unavailable": 0
+    },
+    "control_checks": {
+      "still_fails": 2,
+      "verified": 0,
+      "unavailable": 0
+    }
+  }
+}

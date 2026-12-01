@@ -1,0 +1,305 @@
+{
+  "run_id": "failing-20261130T140051-71f645",
+  "case_id": "bench_pytest8_warns",
+  "kind": "failing",
+  "label": "Failing env",
+  "created_at": "2026-11-30T14:00:51Z",
+  "test": {
+    "name": "test_clean_callable_emits_no_warnings",
+    "file": "tests/test_warning_audit.py",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_warning_audit.py::test_clean_callable_emits_no_warnings",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "expected_baseline": "pass",
+    "expected_failing": "fail"
+  },
+  "environment": {
+    "base_image": "python:3.11-slim",
+    "install": [
+      "pytest==8.0.0"
+    ],
+    "env": {
+      "LC_ALL": "C.UTF-8",
+      "LANG": "C.UTF-8",
+      "TZ": "Asia/Tokyo",
+      "APP_REGION": "us-east-1"
+    }
+  },
+  "app_revision": "c365636cd4a1",
+  "result": {
+    "status": "completed",
+    "test_outcome": "fail",
+    "exit_code": 1,
+    "duration_ms": 2436,
+    "runner": "docker",
+    "image_ref": "cfgreplay/bench_pytest8_warns:9594492c5c",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_warning_audit.py::test_clean_callable_emits_no_warnings",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "note": null
+  },
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-8.0.0, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_warning_audit.py F                                            [100%]\n\n=================================== FAILURES ===================================\n____________________ test_clean_callable_emits_no_warnings _____________________\n\n    def test_clean_callable_emits_no_warnings():\n>       with pytest.warns(None) as record:\n\ntests/test_warning_audit.py:11: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = WarningsChecker(record=True), expected_warning = None, match_expr = None\n\n    def __init__(\n        self,\n        expected_warning: Optional[\n            Union[Type[Warning], Tuple[Type[Warning], ...]]\n        ] = Warning,\n        match_expr: Optional[Union[str, Pattern[str]]] = None,\n        *,\n        _ispytest: bool = False,\n    ) -> None:\n        check_ispytest(_ispytest)\n        super().__init__(_ispytest=True)\n    \n        msg = \"exceptions must be derived from Warning, not %s\"\n        if expected_warning is None:\n>           warnings.warn(WARNS_NONE_ARG, stacklevel=4)\nE           pytest.PytestRemovedIn8Warning: Passing None has been deprecated.\nE           See https://docs.pytest.org/en/latest/how-to/capture-warnings.html#additional-use-cases-of-warnings-in-tests for alternatives in common use cases.\n\n/usr/local/lib/python3.11/site-packages/_pytest/recwarn.py:279: PytestRemovedIn8Warning\n=========================== short test summary info ============================\nFAILED tests/test_warning_audit.py::test_clean_callable_emits_no_warnings - p...\n============================== 1 failed in 0.02s ===============================",
+  "stderr": "",
+  "snapshot": {
+    "schema_version": 1,
+    "captured_at": "2026-11-30T14:00:50Z",
+    "source": "docker-run",
+    "python": {
+      "version": "3.11.18",
+      "implementation": "CPython",
+      "executable": "/usr/local/bin/python"
+    },
+    "platform": {
+      "image": "python:3.11-slim",
+      "os": "Linux 6.1.189+",
+      "arch": "x86_64"
+    },
+    "packages": {
+      "iniconfig": "2.3.1",
+      "packaging": "26.4",
+      "pip": "24.0",
+      "pluggy": "1.7.0",
+      "pytest": "8.0.0",
+      "setuptools": "79.0.1",
+      "wheel": "0.46.3"
+    },
+    "locale": {
+      "LC_ALL": "C.UTF-8",
+      "LANG": "C.UTF-8",
+      "preferred_encoding": "UTF-8",
+      "setlocale": "en_US.UTF-8"
+    },
+    "timezone": {
+      "TZ": "Asia/Tokyo",
+      "resolved": "JST"
+    },
+    "settings": {
+      "APP_REGION": "us-east-1"
+    }
+  },
+  "snapshot_error": null,
+  "log": {
+    "total_lines": 40,
+    "truncated": false,
+    "failed_tests": [
+      "tests/test_warning_audit.py::test_clean_callable_emits_no_warnings"
+    ],
+    "error_line_refs": [
+      "L34",
+      "L35"
+    ],
+    "summary_line": "============================== 1 failed in 0.02s ===============================",
+    "lines": [
+      {
+        "ref": "L1",
+        "number": 1,
+        "text": "============================= test session starts =============================="
+      },
+      {
+        "ref": "L2",
+        "number": 2,
+        "text": "platform linux -- Python 3.11.18, pytest-8.0.0, pluggy-1.7.0"
+      },
+      {
+        "ref": "L3",
+        "number": 3,
+        "text": "rootdir: /work"
+      },
+      {
+        "ref": "L4",
+        "number": 4,
+        "text": "collected 1 item"
+      },
+      {
+        "ref": "L5",
+        "number": 5,
+        "text": ""
+      },
+      {
+        "ref": "L6",
+        "number": 6,
+        "text": "tests/test_warning_audit.py F                                            [100%]"
+      },
+      {
+        "ref": "L7",
+        "number": 7,
+        "text": ""
+      },
+      {
+        "ref": "L8",
+        "number": 8,
+        "text": "=================================== FAILURES ==================================="
+      },
+      {
+        "ref": "L9",
+        "number": 9,
+        "text": "____________________ test_clean_callable_emits_no_warnings _____________________"
+      },
+      {
+        "ref": "L10",
+        "number": 10,
+        "text": ""
+      },
+      {
+        "ref": "L11",
+        "number": 11,
+        "text": "    def test_clean_callable_emits_no_warnings():"
+      },
+      {
+        "ref": "L12",
+        "number": 12,
+        "text": ">       with pytest.warns(None) as record:"
+      },
+      {
+        "ref": "L13",
+        "number": 13,
+        "text": ""
+      },
+      {
+        "ref": "L14",
+        "number": 14,
+        "text": "tests/test_warning_audit.py:11: "
+      },
+      {
+        "ref": "L15",
+        "number": 15,
+        "text": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ "
+      },
+      {
+        "ref": "L16",
+        "number": 16,
+        "text": ""
+      },
+      {
+        "ref": "L17",
+        "number": 17,
+        "text": "self = WarningsChecker(record=True), expected_warning = None, match_expr = None"
+      },
+      {
+        "ref": "L18",
+        "number": 18,
+        "text": ""
+      },
+      {
+        "ref": "L19",
+        "number": 19,
+        "text": "    def __init__("
+      },
+      {
+        "ref": "L20",
+        "number": 20,
+        "text": "        self,"
+      },
+      {
+        "ref": "L21",
+        "number": 21,
+        "text": "        expected_warning: Optional["
+      },
+      {
+        "ref": "L22",
+        "number": 22,
+        "text": "            Union[Type[Warning], Tuple[Type[Warning], ...]]"
+      },
+      {
+        "ref": "L23",
+        "number": 23,
+        "text": "        ] = Warning,"
+      },
+      {
+        "ref": "L24",
+        "number": 24,
+        "text": "        match_expr: Optional[Union[str, Pattern[str]]] = None,"
+      },
+      {
+        "ref": "L25",
+        "number": 25,
+        "text": "        *,"
+      },
+      {
+        "ref": "L26",
+        "number": 26,
+        "text": "        _ispytest: bool = False,"
+      },
+      {
+        "ref": "L27",
+        "number": 27,
+        "text": "    ) -> None:"
+      },
+      {
+        "ref": "L28",
+        "number": 28,
+        "text": "        check_ispytest(_ispytest)"
+      },
+      {
+        "ref": "L29",
+        "number": 29,
+        "text": "        super().__init__(_ispytest=True)"
+      },
+      {
+        "ref": "L30",
+        "number": 30,
+        "text": "    "
+      },
+      {
+        "ref": "L31",
+        "number": 31,
+        "text": "        msg = \"exceptions must be derived from Warning, not %s\""
+      },
+      {
+        "ref": "L32",
+        "number": 32,
+        "text": "        if expected_warning is None:"
+      },
+      {
+        "ref": "L33",
+        "number": 33,
+        "text": ">           warnings.warn(WARNS_NONE_ARG, stacklevel=4)"
+      },
+      {
+        "ref": "L34",
+        "number": 34,
+        "text": "E           pytest.PytestRemovedIn8Warning: Passing None has been deprecated."
+      },
+      {
+        "ref": "L35",
+        "number": 35,
+        "text": "E           See https://docs.pytest.org/en/latest/how-to/capture-warnings.html#additional-use-cases-of-warnings-in-tests for alternatives in common use cases."
+      },
+      {
+        "ref": "L36",
+        "number": 36,
+        "text": ""
+      },
+      {
+        "ref": "L37",
+        "number": 37,
+        "text": "/usr/local/lib/python3.11/site-packages/_pytest/recwarn.py:279: PytestRemovedIn8Warning"
+      },
+      {
+        "ref": "L38",
+        "number": 38,
+        "text": "=========================== short test summary info ============================"
+      },
+      {
+        "ref": "L39",
+        "number": 39,
+        "text": "FAILED tests/test_warning_audit.py::test_clean_callable_emits_no_warnings - p..."
+      },
+      {
+        "ref": "L40",
+        "number": 40,
+        "text": "============================== 1 failed in 0.02s ==============================="
+      }
+    ]
+  }
+}

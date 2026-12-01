@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "bench_python_312_distutils",
+  "title": "Artifact index: distutils removed in Python 3.12",
+  "summary": "The failing environment runs Python 3.12, where distutils was removed from the standard library; the baseline runs Python 3.11.",
+  "family": "python_version",
+  "runnable": true,
+  "test": {
+    "name": "test_numeric_version_ordering",
+    "file": "tests/test_version_compare.py",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_version_compare.py::test_numeric_version_ordering",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "expected_baseline": "pass",
+    "expected_failing": "fail"
+  },
+  "variants": {
+    "baseline": {
+      "base_image": "python:3.11-slim",
+      "install": [
+        "pytest==7.4.4"
+      ],
+      "env": {
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "TZ": "UTC",
+        "APP_REGION": "us-east-1"
+      }
+    },
+    "failing": {
+      "base_image": "python:3.12-slim",
+      "install": [
+        "pytest==7.4.4"
+      ],
+      "env": {
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "TZ": "UTC",
+        "APP_REGION": "ap-south-1"
+      }
+    }
+  },
+  "supported_changes": [
+    {
+      "id": "CH_PY_311",
+      "kind": "python_version",
+      "base_image": "python:3.11-slim",
+      "label": "Use Python 3.11 (baseline image)",
+      "rationale": "Return to the interpreter that still ships distutils.",
+      "target": {
+        "section": "python",
+        "key": "version"
+      }
+    },
+    {
+      "id": "CH_TZ_UTC",
+      "kind": "env_var",
+      "env_key": "TZ",
+      "value": "UTC",
+      "label": "Set TZ=UTC",
+      "rationale": "Match the baseline timezone.",
+      "target": {
+        "section": "timezone",
+        "key": "TZ"
+      }
+    }
+  ]
+}

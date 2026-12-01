@@ -1,0 +1,205 @@
+{
+  "run_id": "verification-20261130T141003-ecebab",
+  "case_id": "bench_urllib3_retry",
+  "kind": "verification",
+  "label": "Verify: Pin urllib3 to 1.26.18",
+  "created_at": "2026-11-30T14:10:03Z",
+  "test": {
+    "name": "test_retry_policy_lists_idempotent_methods",
+    "file": "tests/test_retry_policy.py",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_retry_policy.py::test_retry_policy_lists_idempotent_methods",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "expected_baseline": "pass",
+    "expected_failing": "fail"
+  },
+  "environment": {
+    "base_image": "python:3.11-slim",
+    "install": [
+      "urllib3==1.26.18",
+      "pytest==7.4.4"
+    ],
+    "env": {
+      "LC_ALL": "C.UTF-8",
+      "LANG": "C.UTF-8",
+      "TZ": "UTC",
+      "APP_TIMEOUT_S": "45"
+    }
+  },
+  "app_revision": "9c94e0b7e631",
+  "result": {
+    "status": "completed",
+    "test_outcome": "pass",
+    "exit_code": 0,
+    "duration_ms": 3097,
+    "runner": "docker",
+    "image_ref": "cfgreplay/bench_urllib3_retry:61ab3da49a",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_retry_policy.py::test_retry_policy_lists_idempotent_methods",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "note": null
+  },
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_retry_policy.py .                                             [100%]\n\n=============================== warnings summary ===============================\ntests/test_retry_policy.py::test_retry_policy_lists_idempotent_methods\n  /usr/local/lib/python3.11/site-packages/urllib3/util/retry.py:38: DeprecationWarning: Using 'Retry.DEFAULT_METHOD_WHITELIST' is deprecated and will be removed in v2.0. Use 'Retry.DEFAULT_ALLOWED_METHODS' instead\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 1 passed, 1 warning in 0.06s =========================",
+  "stderr": "",
+  "snapshot": {
+    "schema_version": 1,
+    "captured_at": "2026-11-30T14:10:02Z",
+    "source": "docker-run",
+    "python": {
+      "version": "3.11.18",
+      "implementation": "CPython",
+      "executable": "/usr/local/bin/python"
+    },
+    "platform": {
+      "image": "python:3.11-slim",
+      "os": "Linux 6.1.189+",
+      "arch": "x86_64"
+    },
+    "packages": {
+      "iniconfig": "2.3.1",
+      "packaging": "26.4",
+      "pip": "24.0",
+      "pluggy": "1.7.0",
+      "pytest": "7.4.4",
+      "setuptools": "79.0.1",
+      "urllib3": "1.26.18",
+      "wheel": "0.46.3"
+    },
+    "locale": {
+      "LC_ALL": "C.UTF-8",
+      "LANG": "C.UTF-8",
+      "preferred_encoding": "UTF-8",
+      "setlocale": "en_US.UTF-8"
+    },
+    "timezone": {
+      "TZ": "UTC",
+      "resolved": "UTC"
+    },
+    "settings": {
+      "APP_TIMEOUT_S": "45"
+    }
+  },
+  "snapshot_error": null,
+  "change_id": "CH_PIN_URLLIB3_126",
+  "change_label": "Pin urllib3 to 1.26.18",
+  "change_kind": "package_pin",
+  "log": {
+    "total_lines": 14,
+    "truncated": false,
+    "failed_tests": [],
+    "error_line_refs": [],
+    "summary_line": "========================= 1 passed, 1 warning in 0.06s =========================",
+    "lines": [
+      {
+        "ref": "L1",
+        "number": 1,
+        "text": "============================= test session starts =============================="
+      },
+      {
+        "ref": "L2",
+        "number": 2,
+        "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+      },
+      {
+        "ref": "L3",
+        "number": 3,
+        "text": "rootdir: /work"
+      },
+      {
+        "ref": "L4",
+        "number": 4,
+        "text": "collected 1 item"
+      },
+      {
+        "ref": "L5",
+        "number": 5,
+        "text": ""
+      },
+      {
+        "ref": "L6",
+        "number": 6,
+        "text": "tests/test_retry_policy.py .                                             [100%]"
+      },
+      {
+        "ref": "L7",
+        "number": 7,
+        "text": ""
+      },
+      {
+        "ref": "L8",
+        "number": 8,
+        "text": "=============================== warnings summary ==============================="
+      },
+      {
+        "ref": "L9",
+        "number": 9,
+        "text": "tests/test_retry_policy.py::test_retry_policy_lists_idempotent_methods"
+      },
+      {
+        "ref": "L10",
+        "number": 10,
+        "text": "  /usr/local/lib/python3.11/site-packages/urllib3/util/retry.py:38: DeprecationWarning: Using 'Retry.DEFAULT_METHOD_WHITELIST' is deprecated and will be removed in v2.0. Use 'Retry.DEFAULT_ALLOWED_METHODS' instead"
+      },
+      {
+        "ref": "L11",
+        "number": 11,
+        "text": "    warnings.warn("
+      },
+      {
+        "ref": "L12",
+        "number": 12,
+        "text": ""
+      },
+      {
+        "ref": "L13",
+        "number": 13,
+        "text": "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html"
+      },
+      {
+        "ref": "L14",
+        "number": 14,
+        "text": "========================= 1 passed, 1 warning in 0.06s ========================="
+      }
+    ]
+  },
+  "verdict": "Verified for this test",
+  "verdict_key": "verified",
+  "verification_diff": {
+    "before_label": "Failing env",
+    "after_label": "Verification (Pin urllib3 to 1.26.18)",
+    "diffs": [
+      {
+        "id": "D01",
+        "section": "packages",
+        "key": "urllib3",
+        "change": "changed",
+        "before": "2.0.7",
+        "after": "1.26.18",
+        "label": "packages \u2192 urllib3",
+        "before_display": "2.0.7",
+        "after_display": "1.26.18"
+      }
+    ],
+    "summary": {
+      "counts": {
+        "changed": 1,
+        "added": 0,
+        "removed": 0,
+        "unavailable": 0
+      },
+      "total": 1,
+      "material": 1,
+      "text": "1 difference: 1 changed."
+    }
+  }
+}

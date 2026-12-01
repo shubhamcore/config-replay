@@ -1,0 +1,3160 @@
+{
+  "case_id": "bench_insufficient",
+  "title": "Invoice splitter: rounding bug, environment looks clean",
+  "summary": "A genuine Decimal rounding bug in the invoice splitter. The two environments are identical, so no environment difference can explain the failure; the tool must abstain.",
+  "family": "insufficient_evidence",
+  "runnable": true,
+  "captured_at": "2026-11-30T14:02:35Z",
+  "runs": {
+    "baseline": {
+      "run_id": "baseline-20261130T140232-c152e1",
+      "case_id": "bench_insufficient",
+      "kind": "baseline",
+      "label": "Baseline",
+      "created_at": "2026-11-30T14:02:32Z",
+      "test": {
+        "name": "test_split_sums_back_to_total",
+        "file": "tests/test_billing.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "pass",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "UTC",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "37493a2738bf",
+      "result": {
+        "status": "completed",
+        "test_outcome": "fail",
+        "exit_code": 1,
+        "duration_ms": 3588,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_insufficient:2dc6f11b7e",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_billing.py F                                                  [100%]\n\n=================================== FAILURES ===================================\n________________________ test_split_sums_back_to_total _________________________\n\n    def test_split_sums_back_to_total():\n        values = split(\"10.00\", 3)\n>       assert sum(float(v) for v in values) == 10.00\nE       assert 9.99 == 10.0\nE        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7f16a47f5000>)\n\ntests/test_billing.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ...\n============================== 1 failed in 0.02s ===============================",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T14:02:32Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.1.189+",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "log": {
+        "total_lines": 20,
+        "truncated": false,
+        "failed_tests": [
+          "tests/test_billing.py::test_split_sums_back_to_total"
+        ],
+        "error_line_refs": [
+          "L14",
+          "L15"
+        ],
+        "summary_line": "============================== 1 failed in 0.02s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_billing.py F                                                  [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "=================================== FAILURES ==================================="
+          },
+          {
+            "ref": "L9",
+            "number": 9,
+            "text": "________________________ test_split_sums_back_to_total _________________________"
+          },
+          {
+            "ref": "L10",
+            "number": 10,
+            "text": ""
+          },
+          {
+            "ref": "L11",
+            "number": 11,
+            "text": "    def test_split_sums_back_to_total():"
+          },
+          {
+            "ref": "L12",
+            "number": 12,
+            "text": "        values = split(\"10.00\", 3)"
+          },
+          {
+            "ref": "L13",
+            "number": 13,
+            "text": ">       assert sum(float(v) for v in values) == 10.00"
+          },
+          {
+            "ref": "L14",
+            "number": 14,
+            "text": "E       assert 9.99 == 10.0"
+          },
+          {
+            "ref": "L15",
+            "number": 15,
+            "text": "E        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7f16a47f5000>)"
+          },
+          {
+            "ref": "L16",
+            "number": 16,
+            "text": ""
+          },
+          {
+            "ref": "L17",
+            "number": 17,
+            "text": "tests/test_billing.py:6: AssertionError"
+          },
+          {
+            "ref": "L18",
+            "number": 18,
+            "text": "=========================== short test summary info ============================"
+          },
+          {
+            "ref": "L19",
+            "number": 19,
+            "text": "FAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ..."
+          },
+          {
+            "ref": "L20",
+            "number": 20,
+            "text": "============================== 1 failed in 0.02s ==============================="
+          }
+        ]
+      }
+    },
+    "failing": {
+      "run_id": "failing-20261130T140235-043ac8",
+      "case_id": "bench_insufficient",
+      "kind": "failing",
+      "label": "Failing env",
+      "created_at": "2026-11-30T14:02:35Z",
+      "test": {
+        "name": "test_split_sums_back_to_total",
+        "file": "tests/test_billing.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "pass",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "UTC",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "37493a2738bf",
+      "result": {
+        "status": "completed",
+        "test_outcome": "fail",
+        "exit_code": 1,
+        "duration_ms": 2269,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_insufficient:2dc6f11b7e",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_billing.py F                                                  [100%]\n\n=================================== FAILURES ===================================\n________________________ test_split_sums_back_to_total _________________________\n\n    def test_split_sums_back_to_total():\n        values = split(\"10.00\", 3)\n>       assert sum(float(v) for v in values) == 10.00\nE       assert 9.99 == 10.0\nE        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7f2abd4b1000>)\n\ntests/test_billing.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ...\n============================== 1 failed in 0.02s ===============================",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T14:02:34Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.1.189+",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "log": {
+        "total_lines": 20,
+        "truncated": false,
+        "failed_tests": [
+          "tests/test_billing.py::test_split_sums_back_to_total"
+        ],
+        "error_line_refs": [
+          "L14",
+          "L15"
+        ],
+        "summary_line": "============================== 1 failed in 0.02s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_billing.py F                                                  [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "=================================== FAILURES ==================================="
+          },
+          {
+            "ref": "L9",
+            "number": 9,
+            "text": "________________________ test_split_sums_back_to_total _________________________"
+          },
+          {
+            "ref": "L10",
+            "number": 10,
+            "text": ""
+          },
+          {
+            "ref": "L11",
+            "number": 11,
+            "text": "    def test_split_sums_back_to_total():"
+          },
+          {
+            "ref": "L12",
+            "number": 12,
+            "text": "        values = split(\"10.00\", 3)"
+          },
+          {
+            "ref": "L13",
+            "number": 13,
+            "text": ">       assert sum(float(v) for v in values) == 10.00"
+          },
+          {
+            "ref": "L14",
+            "number": 14,
+            "text": "E       assert 9.99 == 10.0"
+          },
+          {
+            "ref": "L15",
+            "number": 15,
+            "text": "E        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7f2abd4b1000>)"
+          },
+          {
+            "ref": "L16",
+            "number": 16,
+            "text": ""
+          },
+          {
+            "ref": "L17",
+            "number": 17,
+            "text": "tests/test_billing.py:6: AssertionError"
+          },
+          {
+            "ref": "L18",
+            "number": 18,
+            "text": "=========================== short test summary info ============================"
+          },
+          {
+            "ref": "L19",
+            "number": 19,
+            "text": "FAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ..."
+          },
+          {
+            "ref": "L20",
+            "number": 20,
+            "text": "============================== 1 failed in 0.02s ==============================="
+          }
+        ]
+      }
+    }
+  },
+  "verifications": [
+    {
+      "run_id": "verification-20261130T142207-f24dea",
+      "case_id": "bench_insufficient",
+      "kind": "verification",
+      "label": "Verify: Set APP_REGION=us-east-1",
+      "created_at": "2026-11-30T14:22:07Z",
+      "test": {
+        "name": "test_split_sums_back_to_total",
+        "file": "tests/test_billing.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "fail",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "UTC",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "37493a2738bf",
+      "result": {
+        "status": "completed",
+        "test_outcome": "fail",
+        "exit_code": 1,
+        "duration_ms": 2036,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_insufficient:2dc6f11b7e",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_billing.py F                                                  [100%]\n\n=================================== FAILURES ===================================\n________________________ test_split_sums_back_to_total _________________________\n\n    def test_split_sums_back_to_total():\n        values = split(\"10.00\", 3)\n>       assert sum(float(v) for v in values) == 10.00\nE       assert 9.99 == 10.0\nE        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7f6ce6211000>)\n\ntests/test_billing.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ...\n============================== 1 failed in 0.01s ===============================",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T14:22:06Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.1.189+",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "change_id": "CH_REGION_US",
+      "change_label": "Set APP_REGION=us-east-1",
+      "change_kind": "env_var",
+      "log": {
+        "total_lines": 20,
+        "truncated": false,
+        "failed_tests": [
+          "tests/test_billing.py::test_split_sums_back_to_total"
+        ],
+        "error_line_refs": [
+          "L14",
+          "L15"
+        ],
+        "summary_line": "============================== 1 failed in 0.01s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_billing.py F                                                  [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "=================================== FAILURES ==================================="
+          },
+          {
+            "ref": "L9",
+            "number": 9,
+            "text": "________________________ test_split_sums_back_to_total _________________________"
+          },
+          {
+            "ref": "L10",
+            "number": 10,
+            "text": ""
+          },
+          {
+            "ref": "L11",
+            "number": 11,
+            "text": "    def test_split_sums_back_to_total():"
+          },
+          {
+            "ref": "L12",
+            "number": 12,
+            "text": "        values = split(\"10.00\", 3)"
+          },
+          {
+            "ref": "L13",
+            "number": 13,
+            "text": ">       assert sum(float(v) for v in values) == 10.00"
+          },
+          {
+            "ref": "L14",
+            "number": 14,
+            "text": "E       assert 9.99 == 10.0"
+          },
+          {
+            "ref": "L15",
+            "number": 15,
+            "text": "E        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7f6ce6211000>)"
+          },
+          {
+            "ref": "L16",
+            "number": 16,
+            "text": ""
+          },
+          {
+            "ref": "L17",
+            "number": 17,
+            "text": "tests/test_billing.py:6: AssertionError"
+          },
+          {
+            "ref": "L18",
+            "number": 18,
+            "text": "=========================== short test summary info ============================"
+          },
+          {
+            "ref": "L19",
+            "number": 19,
+            "text": "FAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ..."
+          },
+          {
+            "ref": "L20",
+            "number": 20,
+            "text": "============================== 1 failed in 0.01s ==============================="
+          }
+        ]
+      },
+      "verdict": "Test still fails",
+      "verdict_key": "still_fails",
+      "verification_diff": {
+        "before_label": "Failing env",
+        "after_label": "Verification (Set APP_REGION=us-east-1)",
+        "diffs": [],
+        "summary": {
+          "counts": {
+            "changed": 0,
+            "added": 0,
+            "removed": 0,
+            "unavailable": 0
+          },
+          "total": 0,
+          "material": 0,
+          "text": "No differences between the two snapshots."
+        }
+      }
+    },
+    {
+      "run_id": "verification-20261130T142204-77c702",
+      "case_id": "bench_insufficient",
+      "kind": "verification",
+      "label": "Verify: Set TZ=UTC",
+      "created_at": "2026-11-30T14:22:04Z",
+      "test": {
+        "name": "test_split_sums_back_to_total",
+        "file": "tests/test_billing.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "fail",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "UTC",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "37493a2738bf",
+      "result": {
+        "status": "completed",
+        "test_outcome": "fail",
+        "exit_code": 1,
+        "duration_ms": 2905,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_insufficient:2dc6f11b7e",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_billing.py F                                                  [100%]\n\n=================================== FAILURES ===================================\n________________________ test_split_sums_back_to_total _________________________\n\n    def test_split_sums_back_to_total():\n        values = split(\"10.00\", 3)\n>       assert sum(float(v) for v in values) == 10.00\nE       assert 9.99 == 10.0\nE        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7fedb8609000>)\n\ntests/test_billing.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ...\n============================== 1 failed in 0.01s ===============================",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T14:22:03Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.1.189+",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "change_id": "CH_TZ_UTC",
+      "change_label": "Set TZ=UTC",
+      "change_kind": "env_var",
+      "log": {
+        "total_lines": 20,
+        "truncated": false,
+        "failed_tests": [
+          "tests/test_billing.py::test_split_sums_back_to_total"
+        ],
+        "error_line_refs": [
+          "L14",
+          "L15"
+        ],
+        "summary_line": "============================== 1 failed in 0.01s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_billing.py F                                                  [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "=================================== FAILURES ==================================="
+          },
+          {
+            "ref": "L9",
+            "number": 9,
+            "text": "________________________ test_split_sums_back_to_total _________________________"
+          },
+          {
+            "ref": "L10",
+            "number": 10,
+            "text": ""
+          },
+          {
+            "ref": "L11",
+            "number": 11,
+            "text": "    def test_split_sums_back_to_total():"
+          },
+          {
+            "ref": "L12",
+            "number": 12,
+            "text": "        values = split(\"10.00\", 3)"
+          },
+          {
+            "ref": "L13",
+            "number": 13,
+            "text": ">       assert sum(float(v) for v in values) == 10.00"
+          },
+          {
+            "ref": "L14",
+            "number": 14,
+            "text": "E       assert 9.99 == 10.0"
+          },
+          {
+            "ref": "L15",
+            "number": 15,
+            "text": "E        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7fedb8609000>)"
+          },
+          {
+            "ref": "L16",
+            "number": 16,
+            "text": ""
+          },
+          {
+            "ref": "L17",
+            "number": 17,
+            "text": "tests/test_billing.py:6: AssertionError"
+          },
+          {
+            "ref": "L18",
+            "number": 18,
+            "text": "=========================== short test summary info ============================"
+          },
+          {
+            "ref": "L19",
+            "number": 19,
+            "text": "FAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ..."
+          },
+          {
+            "ref": "L20",
+            "number": 20,
+            "text": "============================== 1 failed in 0.01s ==============================="
+          }
+        ]
+      },
+      "verdict": "Test still fails",
+      "verdict_key": "still_fails",
+      "verification_diff": {
+        "before_label": "Failing env",
+        "after_label": "Verification (Set TZ=UTC)",
+        "diffs": [],
+        "summary": {
+          "counts": {
+            "changed": 0,
+            "added": 0,
+            "removed": 0,
+            "unavailable": 0
+          },
+          "total": 0,
+          "material": 0,
+          "text": "No differences between the two snapshots."
+        }
+      }
+    },
+    {
+      "run_id": "verification-20261130T141929-533f78",
+      "case_id": "bench_insufficient",
+      "kind": "verification",
+      "label": "Verify: Set APP_REGION=us-east-1",
+      "created_at": "2026-11-30T14:19:29Z",
+      "test": {
+        "name": "test_split_sums_back_to_total",
+        "file": "tests/test_billing.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "fail",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "UTC",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "37493a2738bf",
+      "result": {
+        "status": "completed",
+        "test_outcome": "fail",
+        "exit_code": 1,
+        "duration_ms": 2149,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_insufficient:2dc6f11b7e",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_billing.py F                                                  [100%]\n\n=================================== FAILURES ===================================\n________________________ test_split_sums_back_to_total _________________________\n\n    def test_split_sums_back_to_total():\n        values = split(\"10.00\", 3)\n>       assert sum(float(v) for v in values) == 10.00\nE       assert 9.99 == 10.0\nE        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7f3426291000>)\n\ntests/test_billing.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ...\n============================== 1 failed in 0.02s ===============================",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T14:19:28Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.1.189+",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "change_id": "CH_REGION_US",
+      "change_label": "Set APP_REGION=us-east-1",
+      "change_kind": "env_var",
+      "log": {
+        "total_lines": 20,
+        "truncated": false,
+        "failed_tests": [
+          "tests/test_billing.py::test_split_sums_back_to_total"
+        ],
+        "error_line_refs": [
+          "L14",
+          "L15"
+        ],
+        "summary_line": "============================== 1 failed in 0.02s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_billing.py F                                                  [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "=================================== FAILURES ==================================="
+          },
+          {
+            "ref": "L9",
+            "number": 9,
+            "text": "________________________ test_split_sums_back_to_total _________________________"
+          },
+          {
+            "ref": "L10",
+            "number": 10,
+            "text": ""
+          },
+          {
+            "ref": "L11",
+            "number": 11,
+            "text": "    def test_split_sums_back_to_total():"
+          },
+          {
+            "ref": "L12",
+            "number": 12,
+            "text": "        values = split(\"10.00\", 3)"
+          },
+          {
+            "ref": "L13",
+            "number": 13,
+            "text": ">       assert sum(float(v) for v in values) == 10.00"
+          },
+          {
+            "ref": "L14",
+            "number": 14,
+            "text": "E       assert 9.99 == 10.0"
+          },
+          {
+            "ref": "L15",
+            "number": 15,
+            "text": "E        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7f3426291000>)"
+          },
+          {
+            "ref": "L16",
+            "number": 16,
+            "text": ""
+          },
+          {
+            "ref": "L17",
+            "number": 17,
+            "text": "tests/test_billing.py:6: AssertionError"
+          },
+          {
+            "ref": "L18",
+            "number": 18,
+            "text": "=========================== short test summary info ============================"
+          },
+          {
+            "ref": "L19",
+            "number": 19,
+            "text": "FAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ..."
+          },
+          {
+            "ref": "L20",
+            "number": 20,
+            "text": "============================== 1 failed in 0.02s ==============================="
+          }
+        ]
+      },
+      "verdict": "Test still fails",
+      "verdict_key": "still_fails",
+      "verification_diff": {
+        "before_label": "Failing env",
+        "after_label": "Verification (Set APP_REGION=us-east-1)",
+        "diffs": [],
+        "summary": {
+          "counts": {
+            "changed": 0,
+            "added": 0,
+            "removed": 0,
+            "unavailable": 0
+          },
+          "total": 0,
+          "material": 0,
+          "text": "No differences between the two snapshots."
+        }
+      }
+    },
+    {
+      "run_id": "verification-20261130T141926-b62cf7",
+      "case_id": "bench_insufficient",
+      "kind": "verification",
+      "label": "Verify: Set TZ=UTC",
+      "created_at": "2026-11-30T14:19:26Z",
+      "test": {
+        "name": "test_split_sums_back_to_total",
+        "file": "tests/test_billing.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "fail",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "UTC",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "37493a2738bf",
+      "result": {
+        "status": "completed",
+        "test_outcome": "fail",
+        "exit_code": 1,
+        "duration_ms": 2309,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_insufficient:2dc6f11b7e",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_billing.py F                                                  [100%]\n\n=================================== FAILURES ===================================\n________________________ test_split_sums_back_to_total _________________________\n\n    def test_split_sums_back_to_total():\n        values = split(\"10.00\", 3)\n>       assert sum(float(v) for v in values) == 10.00\nE       assert 9.99 == 10.0\nE        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7f6de9961000>)\n\ntests/test_billing.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ...\n============================== 1 failed in 0.01s ===============================",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T14:19:26Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.1.189+",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "change_id": "CH_TZ_UTC",
+      "change_label": "Set TZ=UTC",
+      "change_kind": "env_var",
+      "log": {
+        "total_lines": 20,
+        "truncated": false,
+        "failed_tests": [
+          "tests/test_billing.py::test_split_sums_back_to_total"
+        ],
+        "error_line_refs": [
+          "L14",
+          "L15"
+        ],
+        "summary_line": "============================== 1 failed in 0.01s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_billing.py F                                                  [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "=================================== FAILURES ==================================="
+          },
+          {
+            "ref": "L9",
+            "number": 9,
+            "text": "________________________ test_split_sums_back_to_total _________________________"
+          },
+          {
+            "ref": "L10",
+            "number": 10,
+            "text": ""
+          },
+          {
+            "ref": "L11",
+            "number": 11,
+            "text": "    def test_split_sums_back_to_total():"
+          },
+          {
+            "ref": "L12",
+            "number": 12,
+            "text": "        values = split(\"10.00\", 3)"
+          },
+          {
+            "ref": "L13",
+            "number": 13,
+            "text": ">       assert sum(float(v) for v in values) == 10.00"
+          },
+          {
+            "ref": "L14",
+            "number": 14,
+            "text": "E       assert 9.99 == 10.0"
+          },
+          {
+            "ref": "L15",
+            "number": 15,
+            "text": "E        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7f6de9961000>)"
+          },
+          {
+            "ref": "L16",
+            "number": 16,
+            "text": ""
+          },
+          {
+            "ref": "L17",
+            "number": 17,
+            "text": "tests/test_billing.py:6: AssertionError"
+          },
+          {
+            "ref": "L18",
+            "number": 18,
+            "text": "=========================== short test summary info ============================"
+          },
+          {
+            "ref": "L19",
+            "number": 19,
+            "text": "FAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ..."
+          },
+          {
+            "ref": "L20",
+            "number": 20,
+            "text": "============================== 1 failed in 0.01s ==============================="
+          }
+        ]
+      },
+      "verdict": "Test still fails",
+      "verdict_key": "still_fails",
+      "verification_diff": {
+        "before_label": "Failing env",
+        "after_label": "Verification (Set TZ=UTC)",
+        "diffs": [],
+        "summary": {
+          "counts": {
+            "changed": 0,
+            "added": 0,
+            "removed": 0,
+            "unavailable": 0
+          },
+          "total": 0,
+          "material": 0,
+          "text": "No differences between the two snapshots."
+        }
+      }
+    },
+    {
+      "run_id": "verification-20261130T141826-9d8305",
+      "case_id": "bench_insufficient",
+      "kind": "verification",
+      "label": "Verify: Set APP_REGION=us-east-1",
+      "created_at": "2026-11-30T14:18:26Z",
+      "test": {
+        "name": "test_split_sums_back_to_total",
+        "file": "tests/test_billing.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "fail",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "UTC",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "37493a2738bf",
+      "result": {
+        "status": "completed",
+        "test_outcome": "fail",
+        "exit_code": 1,
+        "duration_ms": 2079,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_insufficient:2dc6f11b7e",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_billing.py F                                                  [100%]\n\n=================================== FAILURES ===================================\n________________________ test_split_sums_back_to_total _________________________\n\n    def test_split_sums_back_to_total():\n        values = split(\"10.00\", 3)\n>       assert sum(float(v) for v in values) == 10.00\nE       assert 9.99 == 10.0\nE        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7f80c4e95000>)\n\ntests/test_billing.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ...\n============================== 1 failed in 0.02s ===============================",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T14:18:25Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.1.189+",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "change_id": "CH_REGION_US",
+      "change_label": "Set APP_REGION=us-east-1",
+      "change_kind": "env_var",
+      "log": {
+        "total_lines": 20,
+        "truncated": false,
+        "failed_tests": [
+          "tests/test_billing.py::test_split_sums_back_to_total"
+        ],
+        "error_line_refs": [
+          "L14",
+          "L15"
+        ],
+        "summary_line": "============================== 1 failed in 0.02s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_billing.py F                                                  [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "=================================== FAILURES ==================================="
+          },
+          {
+            "ref": "L9",
+            "number": 9,
+            "text": "________________________ test_split_sums_back_to_total _________________________"
+          },
+          {
+            "ref": "L10",
+            "number": 10,
+            "text": ""
+          },
+          {
+            "ref": "L11",
+            "number": 11,
+            "text": "    def test_split_sums_back_to_total():"
+          },
+          {
+            "ref": "L12",
+            "number": 12,
+            "text": "        values = split(\"10.00\", 3)"
+          },
+          {
+            "ref": "L13",
+            "number": 13,
+            "text": ">       assert sum(float(v) for v in values) == 10.00"
+          },
+          {
+            "ref": "L14",
+            "number": 14,
+            "text": "E       assert 9.99 == 10.0"
+          },
+          {
+            "ref": "L15",
+            "number": 15,
+            "text": "E        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7f80c4e95000>)"
+          },
+          {
+            "ref": "L16",
+            "number": 16,
+            "text": ""
+          },
+          {
+            "ref": "L17",
+            "number": 17,
+            "text": "tests/test_billing.py:6: AssertionError"
+          },
+          {
+            "ref": "L18",
+            "number": 18,
+            "text": "=========================== short test summary info ============================"
+          },
+          {
+            "ref": "L19",
+            "number": 19,
+            "text": "FAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ..."
+          },
+          {
+            "ref": "L20",
+            "number": 20,
+            "text": "============================== 1 failed in 0.02s ==============================="
+          }
+        ]
+      },
+      "verdict": "Test still fails",
+      "verdict_key": "still_fails",
+      "verification_diff": {
+        "before_label": "Failing env",
+        "after_label": "Verification (Set APP_REGION=us-east-1)",
+        "diffs": [],
+        "summary": {
+          "counts": {
+            "changed": 0,
+            "added": 0,
+            "removed": 0,
+            "unavailable": 0
+          },
+          "total": 0,
+          "material": 0,
+          "text": "No differences between the two snapshots."
+        }
+      }
+    },
+    {
+      "run_id": "verification-20261130T141824-c5a567",
+      "case_id": "bench_insufficient",
+      "kind": "verification",
+      "label": "Verify: Set TZ=UTC",
+      "created_at": "2026-11-30T14:18:24Z",
+      "test": {
+        "name": "test_split_sums_back_to_total",
+        "file": "tests/test_billing.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "fail",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "UTC",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "37493a2738bf",
+      "result": {
+        "status": "completed",
+        "test_outcome": "fail",
+        "exit_code": 1,
+        "duration_ms": 3240,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_insufficient:2dc6f11b7e",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_billing.py F                                                  [100%]\n\n=================================== FAILURES ===================================\n________________________ test_split_sums_back_to_total _________________________\n\n    def test_split_sums_back_to_total():\n        values = split(\"10.00\", 3)\n>       assert sum(float(v) for v in values) == 10.00\nE       assert 9.99 == 10.0\nE        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7fc9324b5000>)\n\ntests/test_billing.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ...\n============================== 1 failed in 0.02s ===============================",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T14:18:23Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.1.189+",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "change_id": "CH_TZ_UTC",
+      "change_label": "Set TZ=UTC",
+      "change_kind": "env_var",
+      "log": {
+        "total_lines": 20,
+        "truncated": false,
+        "failed_tests": [
+          "tests/test_billing.py::test_split_sums_back_to_total"
+        ],
+        "error_line_refs": [
+          "L14",
+          "L15"
+        ],
+        "summary_line": "============================== 1 failed in 0.02s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_billing.py F                                                  [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "=================================== FAILURES ==================================="
+          },
+          {
+            "ref": "L9",
+            "number": 9,
+            "text": "________________________ test_split_sums_back_to_total _________________________"
+          },
+          {
+            "ref": "L10",
+            "number": 10,
+            "text": ""
+          },
+          {
+            "ref": "L11",
+            "number": 11,
+            "text": "    def test_split_sums_back_to_total():"
+          },
+          {
+            "ref": "L12",
+            "number": 12,
+            "text": "        values = split(\"10.00\", 3)"
+          },
+          {
+            "ref": "L13",
+            "number": 13,
+            "text": ">       assert sum(float(v) for v in values) == 10.00"
+          },
+          {
+            "ref": "L14",
+            "number": 14,
+            "text": "E       assert 9.99 == 10.0"
+          },
+          {
+            "ref": "L15",
+            "number": 15,
+            "text": "E        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7fc9324b5000>)"
+          },
+          {
+            "ref": "L16",
+            "number": 16,
+            "text": ""
+          },
+          {
+            "ref": "L17",
+            "number": 17,
+            "text": "tests/test_billing.py:6: AssertionError"
+          },
+          {
+            "ref": "L18",
+            "number": 18,
+            "text": "=========================== short test summary info ============================"
+          },
+          {
+            "ref": "L19",
+            "number": 19,
+            "text": "FAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ..."
+          },
+          {
+            "ref": "L20",
+            "number": 20,
+            "text": "============================== 1 failed in 0.02s ==============================="
+          }
+        ]
+      },
+      "verdict": "Test still fails",
+      "verdict_key": "still_fails",
+      "verification_diff": {
+        "before_label": "Failing env",
+        "after_label": "Verification (Set TZ=UTC)",
+        "diffs": [],
+        "summary": {
+          "counts": {
+            "changed": 0,
+            "added": 0,
+            "removed": 0,
+            "unavailable": 0
+          },
+          "total": 0,
+          "material": 0,
+          "text": "No differences between the two snapshots."
+        }
+      }
+    },
+    {
+      "run_id": "verification-20261130T141353-97f02e",
+      "case_id": "bench_insufficient",
+      "kind": "verification",
+      "label": "Verify: Set APP_REGION=us-east-1",
+      "created_at": "2026-11-30T14:13:53Z",
+      "test": {
+        "name": "test_split_sums_back_to_total",
+        "file": "tests/test_billing.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "fail",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "UTC",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "37493a2738bf",
+      "result": {
+        "status": "completed",
+        "test_outcome": "fail",
+        "exit_code": 1,
+        "duration_ms": 2137,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_insufficient:2dc6f11b7e",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_billing.py F                                                  [100%]\n\n=================================== FAILURES ===================================\n________________________ test_split_sums_back_to_total _________________________\n\n    def test_split_sums_back_to_total():\n        values = split(\"10.00\", 3)\n>       assert sum(float(v) for v in values) == 10.00\nE       assert 9.99 == 10.0\nE        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7efd063b9000>)\n\ntests/test_billing.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ...\n============================== 1 failed in 0.02s ===============================",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T14:13:52Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.1.189+",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "change_id": "CH_REGION_US",
+      "change_label": "Set APP_REGION=us-east-1",
+      "change_kind": "env_var",
+      "log": {
+        "total_lines": 20,
+        "truncated": false,
+        "failed_tests": [
+          "tests/test_billing.py::test_split_sums_back_to_total"
+        ],
+        "error_line_refs": [
+          "L14",
+          "L15"
+        ],
+        "summary_line": "============================== 1 failed in 0.02s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_billing.py F                                                  [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "=================================== FAILURES ==================================="
+          },
+          {
+            "ref": "L9",
+            "number": 9,
+            "text": "________________________ test_split_sums_back_to_total _________________________"
+          },
+          {
+            "ref": "L10",
+            "number": 10,
+            "text": ""
+          },
+          {
+            "ref": "L11",
+            "number": 11,
+            "text": "    def test_split_sums_back_to_total():"
+          },
+          {
+            "ref": "L12",
+            "number": 12,
+            "text": "        values = split(\"10.00\", 3)"
+          },
+          {
+            "ref": "L13",
+            "number": 13,
+            "text": ">       assert sum(float(v) for v in values) == 10.00"
+          },
+          {
+            "ref": "L14",
+            "number": 14,
+            "text": "E       assert 9.99 == 10.0"
+          },
+          {
+            "ref": "L15",
+            "number": 15,
+            "text": "E        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7efd063b9000>)"
+          },
+          {
+            "ref": "L16",
+            "number": 16,
+            "text": ""
+          },
+          {
+            "ref": "L17",
+            "number": 17,
+            "text": "tests/test_billing.py:6: AssertionError"
+          },
+          {
+            "ref": "L18",
+            "number": 18,
+            "text": "=========================== short test summary info ============================"
+          },
+          {
+            "ref": "L19",
+            "number": 19,
+            "text": "FAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ..."
+          },
+          {
+            "ref": "L20",
+            "number": 20,
+            "text": "============================== 1 failed in 0.02s ==============================="
+          }
+        ]
+      },
+      "verdict": "Test still fails",
+      "verdict_key": "still_fails",
+      "verification_diff": {
+        "before_label": "Failing env",
+        "after_label": "Verification (Set APP_REGION=us-east-1)",
+        "diffs": [],
+        "summary": {
+          "counts": {
+            "changed": 0,
+            "added": 0,
+            "removed": 0,
+            "unavailable": 0
+          },
+          "total": 0,
+          "material": 0,
+          "text": "No differences between the two snapshots."
+        }
+      }
+    },
+    {
+      "run_id": "verification-20261130T141351-3acae1",
+      "case_id": "bench_insufficient",
+      "kind": "verification",
+      "label": "Verify: Set TZ=UTC",
+      "created_at": "2026-11-30T14:13:51Z",
+      "test": {
+        "name": "test_split_sums_back_to_total",
+        "file": "tests/test_billing.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "fail",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "UTC",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "37493a2738bf",
+      "result": {
+        "status": "completed",
+        "test_outcome": "fail",
+        "exit_code": 1,
+        "duration_ms": 2453,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_insufficient:2dc6f11b7e",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_billing.py F                                                  [100%]\n\n=================================== FAILURES ===================================\n________________________ test_split_sums_back_to_total _________________________\n\n    def test_split_sums_back_to_total():\n        values = split(\"10.00\", 3)\n>       assert sum(float(v) for v in values) == 10.00\nE       assert 9.99 == 10.0\nE        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7fcf9275d000>)\n\ntests/test_billing.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ...\n============================== 1 failed in 0.02s ===============================",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T14:13:50Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.1.189+",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "change_id": "CH_TZ_UTC",
+      "change_label": "Set TZ=UTC",
+      "change_kind": "env_var",
+      "log": {
+        "total_lines": 20,
+        "truncated": false,
+        "failed_tests": [
+          "tests/test_billing.py::test_split_sums_back_to_total"
+        ],
+        "error_line_refs": [
+          "L14",
+          "L15"
+        ],
+        "summary_line": "============================== 1 failed in 0.02s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_billing.py F                                                  [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "=================================== FAILURES ==================================="
+          },
+          {
+            "ref": "L9",
+            "number": 9,
+            "text": "________________________ test_split_sums_back_to_total _________________________"
+          },
+          {
+            "ref": "L10",
+            "number": 10,
+            "text": ""
+          },
+          {
+            "ref": "L11",
+            "number": 11,
+            "text": "    def test_split_sums_back_to_total():"
+          },
+          {
+            "ref": "L12",
+            "number": 12,
+            "text": "        values = split(\"10.00\", 3)"
+          },
+          {
+            "ref": "L13",
+            "number": 13,
+            "text": ">       assert sum(float(v) for v in values) == 10.00"
+          },
+          {
+            "ref": "L14",
+            "number": 14,
+            "text": "E       assert 9.99 == 10.0"
+          },
+          {
+            "ref": "L15",
+            "number": 15,
+            "text": "E        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7fcf9275d000>)"
+          },
+          {
+            "ref": "L16",
+            "number": 16,
+            "text": ""
+          },
+          {
+            "ref": "L17",
+            "number": 17,
+            "text": "tests/test_billing.py:6: AssertionError"
+          },
+          {
+            "ref": "L18",
+            "number": 18,
+            "text": "=========================== short test summary info ============================"
+          },
+          {
+            "ref": "L19",
+            "number": 19,
+            "text": "FAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ..."
+          },
+          {
+            "ref": "L20",
+            "number": 20,
+            "text": "============================== 1 failed in 0.02s ==============================="
+          }
+        ]
+      },
+      "verdict": "Test still fails",
+      "verdict_key": "still_fails",
+      "verification_diff": {
+        "before_label": "Failing env",
+        "after_label": "Verification (Set TZ=UTC)",
+        "diffs": [],
+        "summary": {
+          "counts": {
+            "changed": 0,
+            "added": 0,
+            "removed": 0,
+            "unavailable": 0
+          },
+          "total": 0,
+          "material": 0,
+          "text": "No differences between the two snapshots."
+        }
+      }
+    },
+    {
+      "run_id": "verification-20261130T141233-e631a4",
+      "case_id": "bench_insufficient",
+      "kind": "verification",
+      "label": "Verify: Set APP_REGION=us-east-1",
+      "created_at": "2026-11-30T14:12:33Z",
+      "test": {
+        "name": "test_split_sums_back_to_total",
+        "file": "tests/test_billing.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "fail",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "UTC",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "37493a2738bf",
+      "result": {
+        "status": "completed",
+        "test_outcome": "fail",
+        "exit_code": 1,
+        "duration_ms": 2010,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_insufficient:2dc6f11b7e",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_billing.py F                                                  [100%]\n\n=================================== FAILURES ===================================\n________________________ test_split_sums_back_to_total _________________________\n\n    def test_split_sums_back_to_total():\n        values = split(\"10.00\", 3)\n>       assert sum(float(v) for v in values) == 10.00\nE       assert 9.99 == 10.0\nE        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7f74c3629000>)\n\ntests/test_billing.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ...\n============================== 1 failed in 0.01s ===============================",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T14:12:32Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.1.189+",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "change_id": "CH_REGION_US",
+      "change_label": "Set APP_REGION=us-east-1",
+      "change_kind": "env_var",
+      "log": {
+        "total_lines": 20,
+        "truncated": false,
+        "failed_tests": [
+          "tests/test_billing.py::test_split_sums_back_to_total"
+        ],
+        "error_line_refs": [
+          "L14",
+          "L15"
+        ],
+        "summary_line": "============================== 1 failed in 0.01s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_billing.py F                                                  [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "=================================== FAILURES ==================================="
+          },
+          {
+            "ref": "L9",
+            "number": 9,
+            "text": "________________________ test_split_sums_back_to_total _________________________"
+          },
+          {
+            "ref": "L10",
+            "number": 10,
+            "text": ""
+          },
+          {
+            "ref": "L11",
+            "number": 11,
+            "text": "    def test_split_sums_back_to_total():"
+          },
+          {
+            "ref": "L12",
+            "number": 12,
+            "text": "        values = split(\"10.00\", 3)"
+          },
+          {
+            "ref": "L13",
+            "number": 13,
+            "text": ">       assert sum(float(v) for v in values) == 10.00"
+          },
+          {
+            "ref": "L14",
+            "number": 14,
+            "text": "E       assert 9.99 == 10.0"
+          },
+          {
+            "ref": "L15",
+            "number": 15,
+            "text": "E        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7f74c3629000>)"
+          },
+          {
+            "ref": "L16",
+            "number": 16,
+            "text": ""
+          },
+          {
+            "ref": "L17",
+            "number": 17,
+            "text": "tests/test_billing.py:6: AssertionError"
+          },
+          {
+            "ref": "L18",
+            "number": 18,
+            "text": "=========================== short test summary info ============================"
+          },
+          {
+            "ref": "L19",
+            "number": 19,
+            "text": "FAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ..."
+          },
+          {
+            "ref": "L20",
+            "number": 20,
+            "text": "============================== 1 failed in 0.01s ==============================="
+          }
+        ]
+      },
+      "verdict": "Test still fails",
+      "verdict_key": "still_fails",
+      "verification_diff": {
+        "before_label": "Failing env",
+        "after_label": "Verification (Set APP_REGION=us-east-1)",
+        "diffs": [],
+        "summary": {
+          "counts": {
+            "changed": 0,
+            "added": 0,
+            "removed": 0,
+            "unavailable": 0
+          },
+          "total": 0,
+          "material": 0,
+          "text": "No differences between the two snapshots."
+        }
+      }
+    },
+    {
+      "run_id": "verification-20261130T141231-907212",
+      "case_id": "bench_insufficient",
+      "kind": "verification",
+      "label": "Verify: Set TZ=UTC",
+      "created_at": "2026-11-30T14:12:31Z",
+      "test": {
+        "name": "test_split_sums_back_to_total",
+        "file": "tests/test_billing.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "fail",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "UTC",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "37493a2738bf",
+      "result": {
+        "status": "completed",
+        "test_outcome": "fail",
+        "exit_code": 1,
+        "duration_ms": 2561,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_insufficient:2dc6f11b7e",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_billing.py F                                                  [100%]\n\n=================================== FAILURES ===================================\n________________________ test_split_sums_back_to_total _________________________\n\n    def test_split_sums_back_to_total():\n        values = split(\"10.00\", 3)\n>       assert sum(float(v) for v in values) == 10.00\nE       assert 9.99 == 10.0\nE        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7f037c4c5000>)\n\ntests/test_billing.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ...\n============================== 1 failed in 0.02s ===============================",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T14:12:30Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.1.189+",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "change_id": "CH_TZ_UTC",
+      "change_label": "Set TZ=UTC",
+      "change_kind": "env_var",
+      "log": {
+        "total_lines": 20,
+        "truncated": false,
+        "failed_tests": [
+          "tests/test_billing.py::test_split_sums_back_to_total"
+        ],
+        "error_line_refs": [
+          "L14",
+          "L15"
+        ],
+        "summary_line": "============================== 1 failed in 0.02s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_billing.py F                                                  [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "=================================== FAILURES ==================================="
+          },
+          {
+            "ref": "L9",
+            "number": 9,
+            "text": "________________________ test_split_sums_back_to_total _________________________"
+          },
+          {
+            "ref": "L10",
+            "number": 10,
+            "text": ""
+          },
+          {
+            "ref": "L11",
+            "number": 11,
+            "text": "    def test_split_sums_back_to_total():"
+          },
+          {
+            "ref": "L12",
+            "number": 12,
+            "text": "        values = split(\"10.00\", 3)"
+          },
+          {
+            "ref": "L13",
+            "number": 13,
+            "text": ">       assert sum(float(v) for v in values) == 10.00"
+          },
+          {
+            "ref": "L14",
+            "number": 14,
+            "text": "E       assert 9.99 == 10.0"
+          },
+          {
+            "ref": "L15",
+            "number": 15,
+            "text": "E        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7f037c4c5000>)"
+          },
+          {
+            "ref": "L16",
+            "number": 16,
+            "text": ""
+          },
+          {
+            "ref": "L17",
+            "number": 17,
+            "text": "tests/test_billing.py:6: AssertionError"
+          },
+          {
+            "ref": "L18",
+            "number": 18,
+            "text": "=========================== short test summary info ============================"
+          },
+          {
+            "ref": "L19",
+            "number": 19,
+            "text": "FAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ..."
+          },
+          {
+            "ref": "L20",
+            "number": 20,
+            "text": "============================== 1 failed in 0.02s ==============================="
+          }
+        ]
+      },
+      "verdict": "Test still fails",
+      "verdict_key": "still_fails",
+      "verification_diff": {
+        "before_label": "Failing env",
+        "after_label": "Verification (Set TZ=UTC)",
+        "diffs": [],
+        "summary": {
+          "counts": {
+            "changed": 0,
+            "added": 0,
+            "removed": 0,
+            "unavailable": 0
+          },
+          "total": 0,
+          "material": 0,
+          "text": "No differences between the two snapshots."
+        }
+      }
+    },
+    {
+      "run_id": "verification-20261130T140939-d00161",
+      "case_id": "bench_insufficient",
+      "kind": "verification",
+      "label": "Verify: Set APP_REGION=us-east-1",
+      "created_at": "2026-11-30T14:09:39Z",
+      "test": {
+        "name": "test_split_sums_back_to_total",
+        "file": "tests/test_billing.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "fail",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "UTC",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "37493a2738bf",
+      "result": {
+        "status": "completed",
+        "test_outcome": "fail",
+        "exit_code": 1,
+        "duration_ms": 2109,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_insufficient:2dc6f11b7e",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_billing.py F                                                  [100%]\n\n=================================== FAILURES ===================================\n________________________ test_split_sums_back_to_total _________________________\n\n    def test_split_sums_back_to_total():\n        values = split(\"10.00\", 3)\n>       assert sum(float(v) for v in values) == 10.00\nE       assert 9.99 == 10.0\nE        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7f93ba7bd000>)\n\ntests/test_billing.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ...\n============================== 1 failed in 0.02s ===============================",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T14:09:38Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.1.189+",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "change_id": "CH_REGION_US",
+      "change_label": "Set APP_REGION=us-east-1",
+      "change_kind": "env_var",
+      "log": {
+        "total_lines": 20,
+        "truncated": false,
+        "failed_tests": [
+          "tests/test_billing.py::test_split_sums_back_to_total"
+        ],
+        "error_line_refs": [
+          "L14",
+          "L15"
+        ],
+        "summary_line": "============================== 1 failed in 0.02s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_billing.py F                                                  [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "=================================== FAILURES ==================================="
+          },
+          {
+            "ref": "L9",
+            "number": 9,
+            "text": "________________________ test_split_sums_back_to_total _________________________"
+          },
+          {
+            "ref": "L10",
+            "number": 10,
+            "text": ""
+          },
+          {
+            "ref": "L11",
+            "number": 11,
+            "text": "    def test_split_sums_back_to_total():"
+          },
+          {
+            "ref": "L12",
+            "number": 12,
+            "text": "        values = split(\"10.00\", 3)"
+          },
+          {
+            "ref": "L13",
+            "number": 13,
+            "text": ">       assert sum(float(v) for v in values) == 10.00"
+          },
+          {
+            "ref": "L14",
+            "number": 14,
+            "text": "E       assert 9.99 == 10.0"
+          },
+          {
+            "ref": "L15",
+            "number": 15,
+            "text": "E        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7f93ba7bd000>)"
+          },
+          {
+            "ref": "L16",
+            "number": 16,
+            "text": ""
+          },
+          {
+            "ref": "L17",
+            "number": 17,
+            "text": "tests/test_billing.py:6: AssertionError"
+          },
+          {
+            "ref": "L18",
+            "number": 18,
+            "text": "=========================== short test summary info ============================"
+          },
+          {
+            "ref": "L19",
+            "number": 19,
+            "text": "FAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ..."
+          },
+          {
+            "ref": "L20",
+            "number": 20,
+            "text": "============================== 1 failed in 0.02s ==============================="
+          }
+        ]
+      },
+      "verdict": "Test still fails",
+      "verdict_key": "still_fails",
+      "verification_diff": {
+        "before_label": "Failing env",
+        "after_label": "Verification (Set APP_REGION=us-east-1)",
+        "diffs": [],
+        "summary": {
+          "counts": {
+            "changed": 0,
+            "added": 0,
+            "removed": 0,
+            "unavailable": 0
+          },
+          "total": 0,
+          "material": 0,
+          "text": "No differences between the two snapshots."
+        }
+      }
+    },
+    {
+      "run_id": "verification-20261130T140937-5d46ef",
+      "case_id": "bench_insufficient",
+      "kind": "verification",
+      "label": "Verify: Set TZ=UTC",
+      "created_at": "2026-11-30T14:09:37Z",
+      "test": {
+        "name": "test_split_sums_back_to_total",
+        "file": "tests/test_billing.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "fail",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "UTC",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "37493a2738bf",
+      "result": {
+        "status": "completed",
+        "test_outcome": "fail",
+        "exit_code": 1,
+        "duration_ms": 2832,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_insufficient:2dc6f11b7e",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_billing.py::test_split_sums_back_to_total",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_billing.py F                                                  [100%]\n\n=================================== FAILURES ===================================\n________________________ test_split_sums_back_to_total _________________________\n\n    def test_split_sums_back_to_total():\n        values = split(\"10.00\", 3)\n>       assert sum(float(v) for v in values) == 10.00\nE       assert 9.99 == 10.0\nE        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7f857d2e1000>)\n\ntests/test_billing.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ...\n============================== 1 failed in 0.01s ===============================",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T14:09:36Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.1.189+",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "change_id": "CH_TZ_UTC",
+      "change_label": "Set TZ=UTC",
+      "change_kind": "env_var",
+      "log": {
+        "total_lines": 20,
+        "truncated": false,
+        "failed_tests": [
+          "tests/test_billing.py::test_split_sums_back_to_total"
+        ],
+        "error_line_refs": [
+          "L14",
+          "L15"
+        ],
+        "summary_line": "============================== 1 failed in 0.01s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_billing.py F                                                  [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "=================================== FAILURES ==================================="
+          },
+          {
+            "ref": "L9",
+            "number": 9,
+            "text": "________________________ test_split_sums_back_to_total _________________________"
+          },
+          {
+            "ref": "L10",
+            "number": 10,
+            "text": ""
+          },
+          {
+            "ref": "L11",
+            "number": 11,
+            "text": "    def test_split_sums_back_to_total():"
+          },
+          {
+            "ref": "L12",
+            "number": 12,
+            "text": "        values = split(\"10.00\", 3)"
+          },
+          {
+            "ref": "L13",
+            "number": 13,
+            "text": ">       assert sum(float(v) for v in values) == 10.00"
+          },
+          {
+            "ref": "L14",
+            "number": 14,
+            "text": "E       assert 9.99 == 10.0"
+          },
+          {
+            "ref": "L15",
+            "number": 15,
+            "text": "E        +  where 9.99 = sum(<generator object test_split_sums_back_to_total.<locals>.<genexpr> at 0x7f857d2e1000>)"
+          },
+          {
+            "ref": "L16",
+            "number": 16,
+            "text": ""
+          },
+          {
+            "ref": "L17",
+            "number": 17,
+            "text": "tests/test_billing.py:6: AssertionError"
+          },
+          {
+            "ref": "L18",
+            "number": 18,
+            "text": "=========================== short test summary info ============================"
+          },
+          {
+            "ref": "L19",
+            "number": 19,
+            "text": "FAILED tests/test_billing.py::test_split_sums_back_to_total - assert 9.99 == ..."
+          },
+          {
+            "ref": "L20",
+            "number": 20,
+            "text": "============================== 1 failed in 0.01s ==============================="
+          }
+        ]
+      },
+      "verdict": "Test still fails",
+      "verdict_key": "still_fails",
+      "verification_diff": {
+        "before_label": "Failing env",
+        "after_label": "Verification (Set TZ=UTC)",
+        "diffs": [],
+        "summary": {
+          "counts": {
+            "changed": 0,
+            "added": 0,
+            "removed": 0,
+            "unavailable": 0
+          },
+          "total": 0,
+          "material": 0,
+          "text": "No differences between the two snapshots."
+        }
+      }
+    }
+  ],
+  "diagnosis": {
+    "created_at": "2026-11-30T14:22:01Z",
+    "mode": "heuristic",
+    "ai_status": {
+      "configured": false,
+      "available": false,
+      "model": null,
+      "reason": {
+        "unconfigured": "AI diagnosis unavailable \u2014 set CFG_AI_BASE_URL, CFG_AI_API_KEY, CFG_AI_MODEL to enable it."
+      }
+    },
+    "heuristic": {
+      "hypotheses": [],
+      "insufficient_evidence": true,
+      "reason": "No difference row shares any token with the failure output (threshold 1).",
+      "scores": []
+    },
+    "ai": {
+      "status": "unavailable",
+      "hypotheses": [],
+      "insufficient_evidence": false,
+      "reason": "Non-AI baseline requested; AI diagnosis not run.",
+      "validation_notes": []
+    }
+  },
+  "app_revision": "37493a2738bf"
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "bench_added_dep",
+  "title": "Archive reader: baseline carries an extra pinned dependency",
+  "summary": "The baseline environment installs zstandard==0.22.0 (pinned for the shard cache); the failing environment's requirements drifted and the pin was dropped, so importing the archive reader fails with ModuleNotFoundError.",
+  "family": "dependency",
+  "runnable": true,
+  "test": {
+    "name": "test_gzip_roundtrip_works",
+    "file": "tests/test_archive_reader.py",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_archive_reader.py::test_gzip_roundtrip_works",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "expected_baseline": "pass",
+    "expected_failing": "fail"
+  },
+  "variants": {
+    "baseline": {
+      "base_image": "python:3.11-slim",
+      "install": [
+        "zstandard==0.22.0",
+        "pytest==7.4.4"
+      ],
+      "env": {
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "TZ": "UTC",
+        "APP_REGION": "us-east-1"
+      }
+    },
+    "failing": {
+      "base_image": "python:3.11-slim",
+      "install": [
+        "pytest==7.4.4"
+      ],
+      "env": {
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "TZ": "UTC",
+        "APP_REGION": "eu-west-1"
+      }
+    }
+  },
+  "supported_changes": [
+    {
+      "id": "CH_PIN_ZSTD",
+      "kind": "package_pin",
+      "package": "zstandard",
+      "version": "0.22.0",
+      "label": "Add zstandard==0.22.0",
+      "rationale": "Restore the package the baseline has.",
+      "target": {
+        "section": "packages",
+        "key": "zstandard"
+      }
+    },
+    {
+      "id": "CH_REGION_US",
+      "kind": "env_var",
+      "env_key": "APP_REGION",
+      "value": "us-east-1",
+      "label": "Set APP_REGION=us-east-1",
+      "rationale": "Match the baseline region.",
+      "target": {
+        "section": "settings",
+        "key": "APP_REGION"
+      }
+    }
+  ]
+}

@@ -1,0 +1,910 @@
+{
+  "stamp": "20261201T000704Z",
+  "runner": {
+    "available": true,
+    "reason": "docker server 29.1.3"
+  },
+  "ai_configured": true,
+  "verify_requested": true,
+  "results": [
+    {
+      "case_id": "hero_httpx_proxies",
+      "family": "dependency",
+      "known_cause": true,
+      "runnable": true,
+      "expected_change_id": "CH_PIN_HTTPX_027",
+      "diff_count": 5,
+      "capture_ids": {
+        "baseline": "baseline-20261130T234656-fcaf40",
+        "failing": "failing-20261130T234659-b3b6ce"
+      },
+      "heuristic": {
+        "status": "ok",
+        "reason": null,
+        "hypotheses": [
+          {
+            "cause": "packages \u2192 httpx differs between the environments (0.27.2 \u2192 0.28.1), and the failure log mentions it.",
+            "evidence_diff_ids": [
+              "D01"
+            ],
+            "evidence_log_refs": [
+              "L3"
+            ],
+            "explanation": "Heuristic match: scored 5 from log tokens 0.28, 0.28.1, httpx. The failing environment has httpx=0.28.1 where the baseline has 0.27.2.",
+            "source": "heuristic",
+            "score": 5,
+            "proposed_change_id": "CH_PIN_HTTPX_027"
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true
+        },
+        "abstained": false,
+        "verification": {
+          "change_id": "CH_PIN_HTTPX_027",
+          "verdict": "verified",
+          "run_id": "verification-20261130T235516-76e4ea",
+          "exit_code": 0
+        }
+      },
+      "ai": {
+        "status": "ok",
+        "reason": "The test failure is caused by a change in httpx version that removes support for the 'proxies' parameter in the Client constructor.",
+        "hypotheses": [
+          {
+            "rank": 1,
+            "cause": "The httpx version upgrade from 0.27.2 to 0.28.1 introduced a breaking change where the 'proxies' parameter is no longer accepted in the Client constructor.",
+            "evidence_diff_ids": [
+              "D01"
+            ],
+            "evidence_log_refs": [
+              "L14"
+            ],
+            "explanation": "The test attempts to pass a proxy URL via the 'proxies' argument to httpx.Client, which fails with a TypeError in version 0.28.1, indicating a breaking change in the API.",
+            "proposed_change_id": "CH_PIN_HTTPX_027",
+            "evidence_complete": true
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true
+        },
+        "abstained": false,
+        "verification": {
+          "change_id": "CH_PIN_HTTPX_027",
+          "verdict": "verified",
+          "run_id": "verification-20261130T235526-8af678",
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "case_id": "bench_added_dep",
+      "family": "dependency",
+      "known_cause": true,
+      "runnable": true,
+      "expected_change_id": "CH_PIN_ZSTD",
+      "diff_count": 2,
+      "capture_ids": {
+        "baseline": "baseline-20261130T135949-11a4aa",
+        "failing": "failing-20261130T135957-4d30da"
+      },
+      "heuristic": {
+        "status": "ok",
+        "reason": null,
+        "hypotheses": [
+          {
+            "cause": "packages \u2192 zstandard differs between the environments (0.22.0 \u2192 unavailable), and the failure log mentions it.",
+            "evidence_diff_ids": [
+              "D02"
+            ],
+            "evidence_log_refs": [
+              "L17",
+              "L16"
+            ],
+            "explanation": "Heuristic match: scored 1 from log tokens zstandard. The failing environment has zstandard=unavailable where the baseline has 0.22.0.",
+            "source": "heuristic",
+            "score": 1,
+            "proposed_change_id": "CH_PIN_ZSTD"
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true
+        },
+        "abstained": false,
+        "verification": {
+          "change_id": "CH_PIN_ZSTD",
+          "verdict": "verified",
+          "run_id": "verification-20261130T235625-c654a0",
+          "exit_code": 0
+        }
+      },
+      "ai": {
+        "status": "ok",
+        "reason": "The test fails due to missing zstandard package, which is explicitly required by the import in the failing environment.",
+        "hypotheses": [
+          {
+            "rank": 1,
+            "cause": "The failing environment lacks the zstandard package, causing the ModuleNotFoundError during import.",
+            "evidence_diff_ids": [
+              "D02"
+            ],
+            "evidence_log_refs": [
+              "L17"
+            ],
+            "explanation": "The log shows a ModuleNotFoundError for 'zstandard' at line L17, directly tied to the removal of the zstandard package in the failing environment (D02).",
+            "proposed_change_id": "CH_PIN_ZSTD",
+            "evidence_complete": true
+          },
+          {
+            "rank": 2,
+            "cause": "The test environment's region change may indirectly affect package availability, though no direct evidence supports this.",
+            "evidence_diff_ids": [
+              "D01"
+            ],
+            "evidence_log_refs": [],
+            "explanation": "The region change from us-east-1 to eu-west-1 is not reflected in the error log, and no import or runtime failure is linked to region settings.",
+            "proposed_change_id": null,
+            "evidence_complete": false
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true
+        },
+        "abstained": false,
+        "verification": {
+          "change_id": "CH_PIN_ZSTD",
+          "verdict": "verified",
+          "run_id": "verification-20261130T235632-f81990",
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "case_id": "bench_insufficient",
+      "family": "insufficient_evidence",
+      "known_cause": false,
+      "runnable": true,
+      "expected_change_id": null,
+      "diff_count": 0,
+      "capture_ids": {
+        "baseline": "baseline-20261130T140232-c152e1",
+        "failing": "failing-20261130T140235-043ac8"
+      },
+      "heuristic": {
+        "status": "ok",
+        "reason": "No difference row shares any token with the failure output (threshold 1).",
+        "hypotheses": [],
+        "ranking": null,
+        "abstained": true,
+        "verification": null
+      },
+      "ai": {
+        "status": "invalid",
+        "reason": "The test failure shows a sum of 9.99 instead of 10.00, indicating a precision or rounding issue in the split function, but no environment differences are provided to link this to timezone or region settings.",
+        "hypotheses": [],
+        "ranking": null,
+        "abstained": null,
+        "verification": null
+      },
+      "control_checks": [
+        {
+          "change_id": "CH_TZ_UTC",
+          "verdict": "unavailable",
+          "reason": "The fixture changed since capture. Re-capture before verifying."
+        },
+        {
+          "change_id": "CH_REGION_US",
+          "verdict": "unavailable",
+          "reason": "The fixture changed since capture. Re-capture before verifying."
+        }
+      ]
+    },
+    {
+      "case_id": "bench_locale_collation",
+      "family": "locale",
+      "known_cause": true,
+      "runnable": true,
+      "expected_change_id": "CH_LC_C",
+      "diff_count": 3,
+      "capture_ids": {
+        "baseline": "baseline-20261130T140707-ffff18",
+        "failing": "failing-20261130T140710-90e467"
+      },
+      "heuristic": {
+        "status": "ok",
+        "reason": null,
+        "hypotheses": [
+          {
+            "cause": "locale \u2192 LC_ALL differs between the environments (C \u2192 de_DE.UTF-8), and the failure log mentions it.",
+            "evidence_diff_ids": [
+              "D02"
+            ],
+            "evidence_log_refs": [
+              "L46"
+            ],
+            "explanation": "Heuristic match: scored 2 from log tokens de_de.utf_8, lc_all. The failing environment has LC_ALL=de_DE.UTF-8 where the baseline has C.",
+            "source": "heuristic",
+            "score": 2,
+            "proposed_change_id": "CH_LC_C"
+          },
+          {
+            "cause": "locale \u2192 LANG differs between the environments (C \u2192 de_DE.UTF-8), and the failure log mentions it.",
+            "evidence_diff_ids": [
+              "D01"
+            ],
+            "evidence_log_refs": [
+              "L46"
+            ],
+            "explanation": "Heuristic match: scored 1 from log tokens de_de.utf_8. The failing environment has LANG=de_DE.UTF-8 where the baseline has C.",
+            "source": "heuristic",
+            "score": 1,
+            "proposed_change_id": null
+          },
+          {
+            "cause": "locale \u2192 setlocale differs between the environments (C \u2192 unavailable), and the failure log mentions it.",
+            "evidence_diff_ids": [
+              "D03"
+            ],
+            "evidence_log_refs": [
+              "L26",
+              "L41"
+            ],
+            "explanation": "Heuristic match: scored 1 from log tokens setlocale. The failing environment has setlocale=unavailable where the baseline has C.",
+            "source": "heuristic",
+            "score": 1,
+            "proposed_change_id": null
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true
+        },
+        "abstained": false,
+        "verification": {
+          "change_id": "CH_LC_C",
+          "verdict": "verified",
+          "run_id": "verification-20261130T235819-21c01c",
+          "exit_code": 0
+        }
+      },
+      "ai": {
+        "status": "ok",
+        "reason": "The test fails due to an unsupported locale setting in the failing environment, specifically when LC_ALL is set to de_DE.UTF-8.",
+        "hypotheses": [
+          {
+            "rank": 1,
+            "cause": "The test fails because the locale setting de_DE.UTF-8 is not supported in the failing environment, causing locale.setlocale to raise an error.",
+            "evidence_diff_ids": [
+              "D01",
+              "D02",
+              "D03"
+            ],
+            "evidence_log_refs": [
+              "L24",
+              "L25",
+              "L46"
+            ],
+            "explanation": "The change from baseline locale 'C' to 'de_DE.UTF-8' in D01 and D02 directly causes the locale error in L24 and L46, and the removal of setlocale in D03 indicates the environment cannot handle the locale setting.",
+            "proposed_change_id": "CH_LC_C",
+            "evidence_complete": true
+          }
+        ],
+        "ranking": {
+          "top1": false,
+          "top3": false
+        },
+        "abstained": false,
+        "verification": {
+          "change_id": "CH_LC_C",
+          "verdict": "verified",
+          "run_id": "verification-20261130T235826-33e2ec",
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "case_id": "bench_missing_setting",
+      "family": "settings",
+      "known_cause": true,
+      "runnable": true,
+      "expected_change_id": "CH_SET_API_BASE",
+      "diff_count": 1,
+      "capture_ids": {
+        "baseline": "baseline-20261130T140021-bb093b",
+        "failing": "failing-20261130T140023-a6ffad"
+      },
+      "heuristic": {
+        "status": "ok",
+        "reason": null,
+        "hypotheses": [
+          {
+            "cause": "settings \u2192 APP_API_BASE differs between the environments (https://api.example.test \u2192 unavailable), and the failure log mentions it.",
+            "evidence_diff_ids": [
+              "D01"
+            ],
+            "evidence_log_refs": [
+              "L21",
+              "L12",
+              "L18"
+            ],
+            "explanation": "Heuristic match: scored 2 from log tokens app_api_base, https. The failing environment has APP_API_BASE=unavailable where the baseline has https://api.example.test.",
+            "source": "heuristic",
+            "score": 2,
+            "proposed_change_id": "CH_SET_API_BASE"
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true
+        },
+        "abstained": false,
+        "verification": {
+          "change_id": "CH_SET_API_BASE",
+          "verdict": "verified",
+          "run_id": "verification-20261130T235949-03c203",
+          "exit_code": 0
+        }
+      },
+      "ai": {
+        "status": "ok",
+        "reason": "The test fails because APP_API_BASE is missing, causing a RuntimeError, and the baseline environment had a defined value.",
+        "hypotheses": [
+          {
+            "rank": 1,
+            "cause": "The test fails because APP_API_BASE is not set in the failing environment, leading to a RuntimeError when api_base() is called.",
+            "evidence_diff_ids": [
+              "D01"
+            ],
+            "evidence_log_refs": [
+              "L14"
+            ],
+            "explanation": "The difference shows APP_API_BASE is removed in the failing environment, and the log shows a RuntimeError when the environment variable is missing, directly linking the absence of the variable to the failure.",
+            "proposed_change_id": "CH_SET_API_BASE",
+            "evidence_complete": true
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true
+        },
+        "abstained": false,
+        "verification": {
+          "change_id": "CH_SET_API_BASE",
+          "verdict": "verified",
+          "run_id": "verification-20261130T235957-ba4b98",
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "case_id": "bench_packaging_legacy",
+      "family": "dependency",
+      "known_cause": true,
+      "runnable": true,
+      "expected_change_id": "CH_PIN_PACKAGING_213",
+      "diff_count": 4,
+      "capture_ids": {
+        "baseline": "baseline-20261130T140253-34bbd5",
+        "failing": "failing-20261130T140259-5e76ec"
+      },
+      "heuristic": {
+        "status": "ok",
+        "reason": null,
+        "hypotheses": [
+          {
+            "cause": "packages \u2192 packaging differs between the environments (21.3 \u2192 23.2), and the failure log mentions it.",
+            "evidence_diff_ids": [
+              "D01"
+            ],
+            "evidence_log_refs": [
+              "L17"
+            ],
+            "explanation": "Heuristic match: scored 1 from log tokens packaging. The failing environment has packaging=23.2 where the baseline has 21.3.",
+            "source": "heuristic",
+            "score": 1,
+            "proposed_change_id": "CH_PIN_PACKAGING_213"
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true
+        },
+        "abstained": false,
+        "verification": {
+          "change_id": "CH_PIN_PACKAGING_213",
+          "verdict": "verified",
+          "run_id": "verification-20261201T000048-78ef86",
+          "exit_code": 0
+        }
+      },
+      "ai": {
+        "status": "ok",
+        "reason": "The test fails due to the absence of LegacyVersion from packaging.version, which was removed in packaging version 23.2.",
+        "hypotheses": [
+          {
+            "rank": 1,
+            "cause": "The packaging library has been updated to 23.2, which removed the LegacyVersion class, causing the import error.",
+            "evidence_diff_ids": [
+              "D01"
+            ],
+            "evidence_log_refs": [
+              "L17"
+            ],
+            "explanation": "The log shows an ImportError when trying to import LegacyVersion from packaging.version, which was removed in packaging 23.2. The difference D01 shows the packaging version changed from 21.3 to 23.2, directly explaining the failure.",
+            "proposed_change_id": "CH_PIN_PACKAGING_213",
+            "evidence_complete": true
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true
+        },
+        "abstained": false,
+        "verification": {
+          "change_id": "CH_PIN_PACKAGING_213",
+          "verdict": "verified",
+          "run_id": "verification-20261201T000055-0f5cdb",
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "case_id": "bench_pytest8_warns",
+      "family": "dependency",
+      "known_cause": true,
+      "runnable": true,
+      "expected_change_id": "CH_PIN_PYTEST_7",
+      "diff_count": 3,
+      "capture_ids": {
+        "baseline": "baseline-20261130T140045-4bf204",
+        "failing": "failing-20261130T140051-71f645"
+      },
+      "heuristic": {
+        "status": "ok",
+        "reason": "No difference row shares any token with the failure output (threshold 1).",
+        "hypotheses": [],
+        "ranking": {
+          "top1": false,
+          "top3": false
+        },
+        "abstained": true,
+        "verification": {
+          "change_id": null,
+          "verdict": "no_suggestion"
+        }
+      },
+      "ai": {
+        "status": "ok",
+        "reason": "The test failure is directly caused by a deprecation warning in pytest 8.0.0 when using None as expected_warning.",
+        "hypotheses": [
+          {
+            "rank": 1,
+            "cause": "The test fails because pytest 8.0.0 deprecated passing None to pytest.warns() and emits a deprecation warning, which is not suppressed in the test environment.",
+            "evidence_diff_ids": [
+              "D01"
+            ],
+            "evidence_log_refs": [
+              "L34"
+            ],
+            "explanation": "The log shows a PytestRemovedIn8Warning when expected_warning is None, which is introduced in pytest 8.0.0 and directly tied to the pytest version change from 7.4.4 to 8.0.0.",
+            "proposed_change_id": "CH_PIN_PYTEST_7",
+            "evidence_complete": true
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true
+        },
+        "abstained": false,
+        "verification": {
+          "change_id": "CH_PIN_PYTEST_7",
+          "verdict": "verified",
+          "run_id": "verification-20261201T000204-71d548",
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "case_id": "bench_python_312_distutils",
+      "family": "python_version",
+      "known_cause": true,
+      "runnable": true,
+      "expected_change_id": "CH_PY_311",
+      "diff_count": 7,
+      "capture_ids": {
+        "baseline": "baseline-20261130T140057-caaac6",
+        "failing": "failing-20261130T140105-85afcf"
+      },
+      "heuristic": {
+        "status": "ok",
+        "reason": null,
+        "hypotheses": [
+          {
+            "cause": "python \u2192 version differs between the environments (3.11.18 \u2192 3.12.16), and the failure log mentions it.",
+            "evidence_diff_ids": [
+              "D01"
+            ],
+            "evidence_log_refs": [
+              "L2"
+            ],
+            "explanation": "Heuristic match: scored 4 from log tokens 3.12, 3.12.16. The failing environment has version=3.12.16 where the baseline has 3.11.18.",
+            "source": "heuristic",
+            "score": 4,
+            "proposed_change_id": "CH_PY_311"
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true
+        },
+        "abstained": false,
+        "verification": {
+          "change_id": "CH_PY_311",
+          "verdict": "verified",
+          "run_id": "verification-20261201T000257-675b9d",
+          "exit_code": 0
+        }
+      },
+      "ai": {
+        "status": "ok",
+        "reason": "The test fails due to missing distutils in Python 3.12, which is not present by default in newer Python versions.",
+        "hypotheses": [
+          {
+            "rank": 1,
+            "cause": "Python 3.12 dropped support for distutils by default, causing ModuleNotFoundError when importing version_utils.compare",
+            "evidence_diff_ids": [
+              "D01",
+              "D02"
+            ],
+            "evidence_log_refs": [
+              "L14",
+              "L17"
+            ],
+            "explanation": "The error occurs when trying to import distutils.version.LooseVersion, which is missing in Python 3.12. This is directly tied to the Python version change from 3.11 to 3.12, where distutils is no longer included by default.",
+            "proposed_change_id": "CH_PY_311",
+            "evidence_complete": true
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true
+        },
+        "abstained": false,
+        "verification": {
+          "change_id": "CH_PY_311",
+          "verdict": "verified",
+          "run_id": "verification-20261201T000305-67dacf",
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "case_id": "bench_python_39_union",
+      "family": "python_version",
+      "known_cause": true,
+      "runnable": true,
+      "expected_change_id": "CH_PY_310",
+      "diff_count": 6,
+      "capture_ids": {
+        "baseline": "baseline-20261130T140113-f535f0",
+        "failing": "failing-20261130T140123-57163d"
+      },
+      "heuristic": {
+        "status": "ok",
+        "reason": null,
+        "hypotheses": [
+          {
+            "cause": "python \u2192 version differs between the environments (3.10.22 \u2192 3.9.25), and the failure log mentions it.",
+            "evidence_diff_ids": [
+              "D01"
+            ],
+            "evidence_log_refs": [
+              "L2"
+            ],
+            "explanation": "Heuristic match: scored 4 from log tokens 3.9, 3.9.25. The failing environment has version=3.9.25 where the baseline has 3.10.22.",
+            "source": "heuristic",
+            "score": 4,
+            "proposed_change_id": "CH_PY_310"
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true
+        },
+        "abstained": false,
+        "verification": {
+          "change_id": "CH_PY_310",
+          "verdict": "verified",
+          "run_id": "verification-20261201T000354-a6575c",
+          "exit_code": 0
+        }
+      },
+      "ai": {
+        "status": "ok",
+        "reason": "The TypeError occurs during a bitwise OR operation on NoneType, indicating a type mismatch in the parse_label function signature.",
+        "hypotheses": [
+          {
+            "rank": 1,
+            "cause": "The test fails due to a type error in the parse_label function when using Python 3.9, where the type annotation for raw parameter is incorrectly interpreted as a type union with NoneType.",
+            "evidence_diff_ids": [
+              "D01",
+              "D02"
+            ],
+            "evidence_log_refs": [
+              "L12"
+            ],
+            "explanation": "The error 'unsupported operand type(s) for |: 'type' and 'NoneType'' suggests a misinterpretation of the type annotation in Python 3.9, which may not handle type unions with None as gracefully as Python 3.10. The platform and Python version differences (D01, D02) directly affect type handling in the parse function.",
+            "proposed_change_id": "CH_PY_310",
+            "evidence_complete": true
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true
+        },
+        "abstained": false,
+        "verification": {
+          "change_id": "CH_PY_310",
+          "verdict": "verified",
+          "run_id": "verification-20261201T000401-fde9fc",
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "case_id": "bench_timezone_report",
+      "family": "timezone",
+      "known_cause": true,
+      "runnable": true,
+      "expected_change_id": "CH_TZ_UTC",
+      "diff_count": 2,
+      "capture_ids": {
+        "baseline": "baseline-20261130T140131-905468",
+        "failing": "failing-20261130T140134-98a39d"
+      },
+      "heuristic": {
+        "status": "ok",
+        "reason": null,
+        "hypotheses": [
+          {
+            "cause": "timezone \u2192 TZ differs between the environments (UTC \u2192 America/Los_Angeles), and the failure log mentions it.",
+            "evidence_diff_ids": [
+              "D01"
+            ],
+            "evidence_log_refs": [
+              "L19"
+            ],
+            "explanation": "Heuristic match: scored 3 from log tokens america, los_angeles, tz. The failing environment has TZ=America/Los_Angeles where the baseline has UTC.",
+            "source": "heuristic",
+            "score": 3,
+            "proposed_change_id": "CH_TZ_UTC"
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true
+        },
+        "abstained": false,
+        "verification": {
+          "change_id": "CH_TZ_UTC",
+          "verdict": "verified",
+          "run_id": "verification-20261201T000446-dc0027",
+          "exit_code": 0
+        }
+      },
+      "ai": {
+        "status": "ok",
+        "reason": "The test fails because the reported date is incorrect due to timezone conversion in the failing environment.",
+        "hypotheses": [
+          {
+            "rank": 1,
+            "cause": "The timezone is set to America/Los_Angeles, causing the reported date to be offset and resulting in February 29 instead of March 1.",
+            "evidence_diff_ids": [
+              "D01",
+              "D02"
+            ],
+            "evidence_log_refs": [
+              "L19"
+            ],
+            "explanation": "The log shows the local time is parsed as '2024-02-29T18:00:00-08:00', which, when converted to UTC, should align with March 1. The failure occurs because the timezone conversion produces an invalid date (Feb 29) in a non-leap year context.",
+            "proposed_change_id": "CH_TZ_UTC",
+            "evidence_complete": true
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true
+        },
+        "abstained": false,
+        "verification": {
+          "change_id": "CH_TZ_UTC",
+          "verdict": "verified",
+          "run_id": "verification-20261201T000454-f84b51",
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "case_id": "bench_unrunnable_import",
+      "family": "insufficient_evidence",
+      "known_cause": false,
+      "runnable": false,
+      "expected_change_id": null,
+      "diff_count": 5,
+      "capture_ids": {
+        "baseline": "import-baseline-20261130T141812-e5088a",
+        "failing": "import-failing-20261130T141812-bce523"
+      },
+      "heuristic": {
+        "status": "ok",
+        "reason": "No difference row shares any token with the failure output (threshold 1).",
+        "hypotheses": [],
+        "ranking": null,
+        "abstained": true,
+        "verification": null
+      },
+      "ai": {
+        "status": "ok",
+        "reason": "The test failure is due to a rounding discrepancy in currency values, and the timezone difference may influence floating-point calculations or currency conversion logic.",
+        "hypotheses": [
+          {
+            "rank": 1,
+            "cause": "The timezone setting in the failing environment (Europe/Berlin, CET) affects the currency conversion logic, leading to a different rounding result than in UTC.",
+            "evidence_diff_ids": [
+              "D03"
+            ],
+            "evidence_log_refs": [
+              "L18"
+            ],
+            "explanation": "The assertion fails because the rounded value is '1234.57' instead of '1234.56'. Timezone differences may influence the underlying currency rate calculations or rounding behavior, especially if the rates are derived from time-dependent data.",
+            "proposed_change_id": null,
+            "evidence_complete": true
+          },
+          {
+            "rank": 2,
+            "cause": "The difference in Python executable path may result in different versions or behaviors of the currency rounding function.",
+            "evidence_diff_ids": [
+              "D01"
+            ],
+            "evidence_log_refs": [],
+            "explanation": "Although the Python version is the same (3.10.13), the different executable path might lead to different environment configurations or library versions affecting rounding behavior.",
+            "proposed_change_id": null,
+            "evidence_complete": false
+          },
+          {
+            "rank": 3,
+            "cause": "The region setting (eu-central-1) may influence currency rate data or rounding rules used in the test.",
+            "evidence_diff_ids": [
+              "D05"
+            ],
+            "evidence_log_refs": [],
+            "explanation": "The test may rely on region-specific currency rates or rounding policies, and the change from us-east-1 to eu-central-1 could alter the expected output.",
+            "proposed_change_id": null,
+            "evidence_complete": false
+          }
+        ],
+        "ranking": null,
+        "abstained": false,
+        "verification": null
+      }
+    },
+    {
+      "case_id": "bench_urllib3_retry",
+      "family": "dependency",
+      "known_cause": true,
+      "runnable": true,
+      "expected_change_id": "CH_PIN_URLLIB3_126",
+      "diff_count": 2,
+      "capture_ids": {
+        "baseline": "baseline-20261130T140717-4ba8e2",
+        "failing": "failing-20261130T140724-5222f9"
+      },
+      "heuristic": {
+        "status": "ok",
+        "reason": null,
+        "hypotheses": [
+          {
+            "cause": "packages \u2192 urllib3 differs between the environments (1.26.18 \u2192 2.0.7), and the failure log mentions it.",
+            "evidence_diff_ids": [
+              "D01"
+            ],
+            "evidence_log_refs": [
+              "L18",
+              "L24"
+            ],
+            "explanation": "Heuristic match: scored 5 from log tokens 2.0, 2.0.7, urllib3. The failing environment has urllib3=2.0.7 where the baseline has 1.26.18.",
+            "source": "heuristic",
+            "score": 5,
+            "proposed_change_id": "CH_PIN_URLLIB3_126"
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true
+        },
+        "abstained": false,
+        "verification": {
+          "change_id": "CH_PIN_URLLIB3_126",
+          "verdict": "verified",
+          "run_id": "verification-20261201T000701-dba723",
+          "exit_code": 0
+        }
+      },
+      "ai": {
+        "status": "ok",
+        "reason": "The failing test is caused by a missing attribute in urllib3 version 2.0.7, which is not present in version 1.26.18.",
+        "hypotheses": [
+          {
+            "rank": 1,
+            "cause": "The test fails because urllib3 version 2.0.7 does not have the attribute DEFAULT_METHOD_WHITELIST, which was present in version 1.26.18.",
+            "evidence_diff_ids": [
+              "D01"
+            ],
+            "evidence_log_refs": [
+              "L14"
+            ],
+            "explanation": "The log shows the test attempts to access Retry.DEFAULT_METHOD_WHITELIST, which raises an AttributeError in version 2.0.7 but existed in version 1.26.18, directly linking the version change to the failure.",
+            "proposed_change_id": "CH_PIN_URLLIB3_126",
+            "evidence_complete": true
+          }
+        ],
+        "ranking": {
+          "top1": true,
+          "top3": true
+        },
+        "abstained": false,
+        "verification": {
+          "change_id": "CH_PIN_URLLIB3_126",
+          "verdict": "verified",
+          "run_id": "verification-20261201T000704-5edf37",
+          "exit_code": 0
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "cases": 12,
+    "known": 10,
+    "unknown": 2,
+    "errors": 0,
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+    "heuristic": {
+      "top1": 9,
+      "top3": 9,
+      "evaluated": 10,
+      "abstained": 2,
+      "abstention_evaluated": 2,
+      "rerun_eligible": 10,
+      "suggested": 9,
+      "passed": 9,
+      "still_fails": 0,
+      "unavailable": 0
+    },
+    "ai": {
+      "top1": 9,
+      "top3": 9,
+      "evaluated": 10,
+      "abstained": 0,
+      "abstention_evaluated": 1,
+      "rerun_eligible": 10,
+      "suggested": 10,
+      "passed": 10,
+      "still_fails": 0,
+      "unavailable": 0
+    },
+    "heuristic_on_ai_cases": {
+      "top1": 9,
+      "top3": 9,
+      "evaluated": 10
+    },
+    "control_checks": {
+      "still_fails": 0,
+      "verified": 0,
+      "unavailable": 2
+    }
+  }
+}

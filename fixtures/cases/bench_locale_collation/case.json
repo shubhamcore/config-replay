@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "bench_locale_collation",
+  "title": "Index sorter: locale unavailable",
+  "summary": "The failing container asks for de_DE.UTF-8, a locale that is not compiled into the slim image, so setlocale raises before sorting can run. The baseline uses C.UTF-8.",
+  "family": "locale",
+  "runnable": true,
+  "test": {
+    "name": "test_diacritics_sort_with_base_letters",
+    "file": "tests/test_sort_index.py",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_sort_index.py::test_diacritics_sort_with_base_letters",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "expected_baseline": "pass",
+    "expected_failing": "fail"
+  },
+  "variants": {
+    "baseline": {
+      "base_image": "python:3.11-slim",
+      "install": [
+        "pytest==7.4.4"
+      ],
+      "env": {
+        "LC_ALL": "C",
+        "LANG": "C",
+        "TZ": "UTC",
+        "APP_REGION": "us-east-1"
+      }
+    },
+    "failing": {
+      "base_image": "python:3.11-slim",
+      "install": [
+        "pytest==7.4.4"
+      ],
+      "env": {
+        "LC_ALL": "de_DE.UTF-8",
+        "LANG": "de_DE.UTF-8",
+        "TZ": "UTC",
+        "APP_REGION": "us-east-1"
+      }
+    }
+  },
+  "supported_changes": [
+    {
+      "id": "CH_LC_C",
+      "kind": "env_var",
+      "env_key": "LC_ALL",
+      "value": "C",
+      "label": "Set LC_ALL=C",
+      "rationale": "Match the baseline locale.",
+      "target": {
+        "section": "locale",
+        "key": "LC_ALL"
+      }
+    },
+    {
+      "id": "CH_REGION_US",
+      "kind": "env_var",
+      "env_key": "APP_REGION",
+      "value": "us-east-1",
+      "label": "Set APP_REGION=us-east-1",
+      "rationale": "Match the baseline region.",
+      "target": {
+        "section": "settings",
+        "key": "APP_REGION"
+      }
+    }
+  ]
+}

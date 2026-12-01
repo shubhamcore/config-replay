@@ -1,0 +1,349 @@
+{
+  "run_id": "failing-20261130T140710-90e467",
+  "case_id": "bench_locale_collation",
+  "kind": "failing",
+  "label": "Failing env",
+  "created_at": "2026-11-30T14:07:10Z",
+  "test": {
+    "name": "test_diacritics_sort_with_base_letters",
+    "file": "tests/test_sort_index.py",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_sort_index.py::test_diacritics_sort_with_base_letters",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "expected_baseline": "pass",
+    "expected_failing": "fail"
+  },
+  "environment": {
+    "base_image": "python:3.11-slim",
+    "install": [
+      "pytest==7.4.4"
+    ],
+    "env": {
+      "LC_ALL": "de_DE.UTF-8",
+      "LANG": "de_DE.UTF-8",
+      "TZ": "UTC",
+      "APP_REGION": "us-east-1"
+    }
+  },
+  "app_revision": "97f5e6bcc982",
+  "result": {
+    "status": "completed",
+    "test_outcome": "fail",
+    "exit_code": 1,
+    "duration_ms": 2347,
+    "runner": "docker",
+    "image_ref": "cfgreplay/bench_locale_collation:851b7e81d8",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_sort_index.py::test_diacritics_sort_with_base_letters",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "note": null
+  },
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_sort_index.py F                                               [100%]\n\n=================================== FAILURES ===================================\n____________________ test_diacritics_sort_with_base_letters ____________________\n\n    def test_diacritics_sort_with_base_letters():\n        # \"Zoe\" must come after \"Oscar\" in any sane locale; UTF-8 vs broken\n        # C collation is what this guards.\n>       assert sorted_names([\"Zoe\", \"Oscar\"]) == [\"Oscar\", \"Zoe\"]\n\ntests/test_sort_index.py:7: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsort_index/sorter.py:13: in sorted_names\n    collate = make_collator()\nsort_index/sorter.py:8: in make_collator\n    locale.setlocale(locale.LC_ALL, \"\")\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncategory = 6, locale = ''\n\n    def setlocale(category, locale=None):\n    \n        \"\"\" Set the locale for the given category.  The locale can be\n            a string, an iterable of two strings (language code and encoding),\n            or None.\n    \n            Iterables are converted to strings using the locale aliasing\n            engine.  Locale strings are passed directly to the C lib.\n    \n            category may be given as one of the LC_* values.\n    \n        \"\"\"\n        if locale and not isinstance(locale, _builtin_str):\n            # convert to string\n            locale = normalize(_build_localename(locale))\n>       return _setlocale(category, locale)\nE       locale.Error: unsupported locale setting\n\n/usr/local/lib/python3.11/locale.py:627: Error\n----------------------------- Captured stdout call -----------------------------\n[sort-index] LC_ALL=de_DE.UTF-8 requested\n=========================== short test summary info ============================\nFAILED tests/test_sort_index.py::test_diacritics_sort_with_base_letters - loc...\n============================== 1 failed in 0.04s ===============================",
+  "stderr": "",
+  "snapshot": {
+    "schema_version": 1,
+    "captured_at": "2026-11-30T14:07:09Z",
+    "source": "docker-run",
+    "python": {
+      "version": "3.11.18",
+      "implementation": "CPython",
+      "executable": "/usr/local/bin/python"
+    },
+    "platform": {
+      "image": "python:3.11-slim",
+      "os": "Linux 6.1.189+",
+      "arch": "x86_64"
+    },
+    "packages": {
+      "iniconfig": "2.3.1",
+      "packaging": "26.4",
+      "pip": "24.0",
+      "pluggy": "1.7.0",
+      "pytest": "7.4.4",
+      "setuptools": "79.0.1",
+      "wheel": "0.46.3"
+    },
+    "locale": {
+      "LC_ALL": "de_DE.UTF-8",
+      "LANG": "de_DE.UTF-8",
+      "preferred_encoding": "utf-8",
+      "setlocale": null
+    },
+    "timezone": {
+      "TZ": "UTC",
+      "resolved": "UTC"
+    },
+    "settings": {
+      "APP_REGION": "us-east-1"
+    }
+  },
+  "snapshot_error": null,
+  "log": {
+    "total_lines": 49,
+    "truncated": false,
+    "failed_tests": [
+      "tests/test_sort_index.py::test_diacritics_sort_with_base_letters"
+    ],
+    "error_line_refs": [
+      "L42"
+    ],
+    "summary_line": "============================== 1 failed in 0.04s ===============================",
+    "lines": [
+      {
+        "ref": "L1",
+        "number": 1,
+        "text": "============================= test session starts =============================="
+      },
+      {
+        "ref": "L2",
+        "number": 2,
+        "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+      },
+      {
+        "ref": "L3",
+        "number": 3,
+        "text": "rootdir: /work"
+      },
+      {
+        "ref": "L4",
+        "number": 4,
+        "text": "collected 1 item"
+      },
+      {
+        "ref": "L5",
+        "number": 5,
+        "text": ""
+      },
+      {
+        "ref": "L6",
+        "number": 6,
+        "text": "tests/test_sort_index.py F                                               [100%]"
+      },
+      {
+        "ref": "L7",
+        "number": 7,
+        "text": ""
+      },
+      {
+        "ref": "L8",
+        "number": 8,
+        "text": "=================================== FAILURES ==================================="
+      },
+      {
+        "ref": "L9",
+        "number": 9,
+        "text": "____________________ test_diacritics_sort_with_base_letters ____________________"
+      },
+      {
+        "ref": "L10",
+        "number": 10,
+        "text": ""
+      },
+      {
+        "ref": "L11",
+        "number": 11,
+        "text": "    def test_diacritics_sort_with_base_letters():"
+      },
+      {
+        "ref": "L12",
+        "number": 12,
+        "text": "        # \"Zoe\" must come after \"Oscar\" in any sane locale; UTF-8 vs broken"
+      },
+      {
+        "ref": "L13",
+        "number": 13,
+        "text": "        # C collation is what this guards."
+      },
+      {
+        "ref": "L14",
+        "number": 14,
+        "text": ">       assert sorted_names([\"Zoe\", \"Oscar\"]) == [\"Oscar\", \"Zoe\"]"
+      },
+      {
+        "ref": "L15",
+        "number": 15,
+        "text": ""
+      },
+      {
+        "ref": "L16",
+        "number": 16,
+        "text": "tests/test_sort_index.py:7: "
+      },
+      {
+        "ref": "L17",
+        "number": 17,
+        "text": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ "
+      },
+      {
+        "ref": "L18",
+        "number": 18,
+        "text": "sort_index/sorter.py:13: in sorted_names"
+      },
+      {
+        "ref": "L19",
+        "number": 19,
+        "text": "    collate = make_collator()"
+      },
+      {
+        "ref": "L20",
+        "number": 20,
+        "text": "sort_index/sorter.py:8: in make_collator"
+      },
+      {
+        "ref": "L21",
+        "number": 21,
+        "text": "    locale.setlocale(locale.LC_ALL, \"\")"
+      },
+      {
+        "ref": "L22",
+        "number": 22,
+        "text": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ "
+      },
+      {
+        "ref": "L23",
+        "number": 23,
+        "text": ""
+      },
+      {
+        "ref": "L24",
+        "number": 24,
+        "text": "category = 6, locale = ''"
+      },
+      {
+        "ref": "L25",
+        "number": 25,
+        "text": ""
+      },
+      {
+        "ref": "L26",
+        "number": 26,
+        "text": "    def setlocale(category, locale=None):"
+      },
+      {
+        "ref": "L27",
+        "number": 27,
+        "text": "    "
+      },
+      {
+        "ref": "L28",
+        "number": 28,
+        "text": "        \"\"\" Set the locale for the given category.  The locale can be"
+      },
+      {
+        "ref": "L29",
+        "number": 29,
+        "text": "            a string, an iterable of two strings (language code and encoding),"
+      },
+      {
+        "ref": "L30",
+        "number": 30,
+        "text": "            or None."
+      },
+      {
+        "ref": "L31",
+        "number": 31,
+        "text": "    "
+      },
+      {
+        "ref": "L32",
+        "number": 32,
+        "text": "            Iterables are converted to strings using the locale aliasing"
+      },
+      {
+        "ref": "L33",
+        "number": 33,
+        "text": "            engine.  Locale strings are passed directly to the C lib."
+      },
+      {
+        "ref": "L34",
+        "number": 34,
+        "text": "    "
+      },
+      {
+        "ref": "L35",
+        "number": 35,
+        "text": "            category may be given as one of the LC_* values."
+      },
+      {
+        "ref": "L36",
+        "number": 36,
+        "text": "    "
+      },
+      {
+        "ref": "L37",
+        "number": 37,
+        "text": "        \"\"\""
+      },
+      {
+        "ref": "L38",
+        "number": 38,
+        "text": "        if locale and not isinstance(locale, _builtin_str):"
+      },
+      {
+        "ref": "L39",
+        "number": 39,
+        "text": "            # convert to string"
+      },
+      {
+        "ref": "L40",
+        "number": 40,
+        "text": "            locale = normalize(_build_localename(locale))"
+      },
+      {
+        "ref": "L41",
+        "number": 41,
+        "text": ">       return _setlocale(category, locale)"
+      },
+      {
+        "ref": "L42",
+        "number": 42,
+        "text": "E       locale.Error: unsupported locale setting"
+      },
+      {
+        "ref": "L43",
+        "number": 43,
+        "text": ""
+      },
+      {
+        "ref": "L44",
+        "number": 44,
+        "text": "/usr/local/lib/python3.11/locale.py:627: Error"
+      },
+      {
+        "ref": "L45",
+        "number": 45,
+        "text": "----------------------------- Captured stdout call -----------------------------"
+      },
+      {
+        "ref": "L46",
+        "number": 46,
+        "text": "[sort-index] LC_ALL=de_DE.UTF-8 requested"
+      },
+      {
+        "ref": "L47",
+        "number": 47,
+        "text": "=========================== short test summary info ============================"
+      },
+      {
+        "ref": "L48",
+        "number": 48,
+        "text": "FAILED tests/test_sort_index.py::test_diacritics_sort_with_base_letters - loc..."
+      },
+      {
+        "ref": "L49",
+        "number": 49,
+        "text": "============================== 1 failed in 0.04s ==============================="
+      }
+    ]
+  }
+}

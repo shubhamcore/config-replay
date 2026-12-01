@@ -1,0 +1,334 @@
+{
+  "case_id": "bench_unrunnable_import",
+  "title": "Exported CI evidence: currency rounding drift",
+  "summary": "Two exported snapshots from a CI box (passing) and a developer VM (failing) plus the captured log. There is no bundled app or runner for this case, so the tool must diagnose it and state that a rerun is unavailable. The log's assertion mismatch has no environment token behind it, so a ranking that cites the timezone or region rows is guessing.",
+  "family": "insufficient_evidence",
+  "runnable": false,
+  "imported": true,
+  "supported_changes": [],
+  "test": {
+    "name": "test_currency_rounding_eur",
+    "file": "tests/test_currency.py",
+    "command": [],
+    "expected_baseline": "pass",
+    "expected_failing": "fail"
+  },
+  "captured_at": "2026-11-30T14:18:12Z",
+  "runs": {
+    "baseline": {
+      "run_id": "import-baseline-20261130T141812-e5088a",
+      "case_id": "bench_unrunnable_import",
+      "kind": "baseline",
+      "label": "Baseline (exported, not executed)",
+      "created_at": "2026-11-30T14:18:12Z",
+      "test": {
+        "name": "test_currency_rounding_eur",
+        "file": "tests/test_currency.py",
+        "command": [],
+        "expected_baseline": "pass",
+        "expected_failing": "fail"
+      },
+      "environment": null,
+      "app_revision": null,
+      "result": {
+        "status": "imported",
+        "test_outcome": "pass",
+        "exit_code": null,
+        "duration_ms": 0,
+        "runner": "none",
+        "image_ref": null,
+        "command": [],
+        "note": "Imported snapshot; no test was executed."
+      },
+      "stdout": "",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-18T08:12:00Z",
+        "source": "exported-ci",
+        "python": {
+          "version": "3.10.13",
+          "implementation": "CPython",
+          "executable": "/opt/venv/bin/python"
+        },
+        "platform": {
+          "image": "company-ci/base-2024.09",
+          "os": "Linux 5.15.0",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "numpy": "1.26.4",
+          "pandas": "2.1.4",
+          "pytest": "7.4.4"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "C.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_CACHE_TTL_S": "300",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "log": {
+        "total_lines": 0,
+        "truncated": false,
+        "failed_tests": [],
+        "error_line_refs": [],
+        "summary_line": null,
+        "lines": []
+      }
+    },
+    "failing": {
+      "run_id": "import-failing-20261130T141812-bce523",
+      "case_id": "bench_unrunnable_import",
+      "kind": "failing",
+      "label": "Failing env (exported, not executed)",
+      "created_at": "2026-11-30T14:18:12Z",
+      "test": {
+        "name": "test_currency_rounding_eur",
+        "file": "tests/test_currency.py",
+        "command": [],
+        "expected_baseline": "pass",
+        "expected_failing": "fail"
+      },
+      "environment": null,
+      "app_revision": null,
+      "result": {
+        "status": "imported",
+        "test_outcome": "fail",
+        "exit_code": null,
+        "duration_ms": 0,
+        "runner": "none",
+        "image_ref": null,
+        "command": [],
+        "note": "Imported snapshot; no test was executed."
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.10.13, pytest-7.4.4, pluggy-1.3.0\nrootdir: /srv/reporting\ncollected 1 item\n\ntests/test_currency.py F                                                  [100%]\n\n=================================== FAILURES ===================================\n_________________________ test_currency_rounding_eur __________________________\n\n    def test_currency_rounding_eur():\n        rates = load_rates(\"EUR\")\n>       assert round_total(rates) == \"1234.56\"\n\ntests/test_currency.py:8:\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nE       AssertionError: assert '1234.57' == '1234.56'\nE        +  where '1234.57' = round_total({...})\n\ntests/test_currency.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_currency.py::test_currency_rounding_eur - AssertionError: a...\n============================== 1 failed in 0.41s ===============================\n",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-19T22:41:00Z",
+        "source": "exported-vm",
+        "python": {
+          "version": "3.10.13",
+          "implementation": "CPython",
+          "executable": "/usr/bin/python3"
+        },
+        "platform": {
+          "image": "company-ci/base-2024.09",
+          "os": "Linux 5.15.0",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "numpy": "1.26.4",
+          "pandas": "2.1.4",
+          "pytest": "7.4.4"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "C.UTF-8"
+        },
+        "timezone": {
+          "TZ": "Europe/Berlin",
+          "resolved": "CET"
+        },
+        "settings": {
+          "APP_CACHE_TTL_S": "600",
+          "APP_REGION": "eu-central-1"
+        }
+      },
+      "snapshot_error": null,
+      "log": {
+        "total_lines": 23,
+        "truncated": false,
+        "failed_tests": [
+          "tests/test_currency.py::test_currency_rounding_eur"
+        ],
+        "error_line_refs": [
+          "L17",
+          "L18"
+        ],
+        "summary_line": "============================== 1 failed in 0.41s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.10.13, pytest-7.4.4, pluggy-1.3.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /srv/reporting"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_currency.py F                                                  [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "=================================== FAILURES ==================================="
+          },
+          {
+            "ref": "L9",
+            "number": 9,
+            "text": "_________________________ test_currency_rounding_eur __________________________"
+          },
+          {
+            "ref": "L10",
+            "number": 10,
+            "text": ""
+          },
+          {
+            "ref": "L11",
+            "number": 11,
+            "text": "    def test_currency_rounding_eur():"
+          },
+          {
+            "ref": "L12",
+            "number": 12,
+            "text": "        rates = load_rates(\"EUR\")"
+          },
+          {
+            "ref": "L13",
+            "number": 13,
+            "text": ">       assert round_total(rates) == \"1234.56\""
+          },
+          {
+            "ref": "L14",
+            "number": 14,
+            "text": ""
+          },
+          {
+            "ref": "L15",
+            "number": 15,
+            "text": "tests/test_currency.py:8:"
+          },
+          {
+            "ref": "L16",
+            "number": 16,
+            "text": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _"
+          },
+          {
+            "ref": "L17",
+            "number": 17,
+            "text": "E       AssertionError: assert '1234.57' == '1234.56'"
+          },
+          {
+            "ref": "L18",
+            "number": 18,
+            "text": "E        +  where '1234.57' = round_total({...})"
+          },
+          {
+            "ref": "L19",
+            "number": 19,
+            "text": ""
+          },
+          {
+            "ref": "L20",
+            "number": 20,
+            "text": "tests/test_currency.py:9: AssertionError"
+          },
+          {
+            "ref": "L21",
+            "number": 21,
+            "text": "=========================== short test summary info ============================"
+          },
+          {
+            "ref": "L22",
+            "number": 22,
+            "text": "FAILED tests/test_currency.py::test_currency_rounding_eur - AssertionError: a..."
+          },
+          {
+            "ref": "L23",
+            "number": 23,
+            "text": "============================== 1 failed in 0.41s ==============================="
+          }
+        ]
+      }
+    }
+  },
+  "verifications": [],
+  "diagnosis": {
+    "created_at": "2026-11-30T14:22:26Z",
+    "mode": "heuristic",
+    "ai_status": {
+      "configured": false,
+      "available": false,
+      "model": null,
+      "reason": {
+        "unconfigured": "AI diagnosis unavailable \u2014 set CFG_AI_BASE_URL, CFG_AI_API_KEY, CFG_AI_MODEL to enable it."
+      }
+    },
+    "heuristic": {
+      "hypotheses": [],
+      "insufficient_evidence": true,
+      "reason": "No difference row shares any token with the failure output (threshold 1).",
+      "scores": [
+        {
+          "diff_id": "D01",
+          "score": 0,
+          "matched": []
+        },
+        {
+          "diff_id": "D02",
+          "score": 0,
+          "matched": []
+        },
+        {
+          "diff_id": "D03",
+          "score": 0,
+          "matched": []
+        },
+        {
+          "diff_id": "D04",
+          "score": 0,
+          "matched": []
+        },
+        {
+          "diff_id": "D05",
+          "score": 0,
+          "matched": []
+        }
+      ]
+    },
+    "ai": {
+      "status": "unavailable",
+      "hypotheses": [],
+      "insufficient_evidence": false,
+      "reason": "Non-AI baseline requested; AI diagnosis not run.",
+      "validation_notes": []
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "bench_urllib3_retry",
+  "title": "Fetch queue: retry whitelist missing",
+  "summary": "The failing env resolved urllib3 2.x (removed Retry.DEFAULT_METHOD_WHITELIST); the baseline pins urllib3 1.26.18 and passes.",
+  "family": "dependency",
+  "runnable": true,
+  "test": {
+    "name": "test_retry_policy_lists_idempotent_methods",
+    "file": "tests/test_retry_policy.py",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_retry_policy.py::test_retry_policy_lists_idempotent_methods",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "expected_baseline": "pass",
+    "expected_failing": "fail"
+  },
+  "variants": {
+    "baseline": {
+      "base_image": "python:3.11-slim",
+      "install": [
+        "urllib3==1.26.18",
+        "pytest==7.4.4"
+      ],
+      "env": {
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "TZ": "UTC",
+        "APP_TIMEOUT_S": "30"
+      }
+    },
+    "failing": {
+      "base_image": "python:3.11-slim",
+      "install": [
+        "urllib3==2.0.7",
+        "pytest==7.4.4"
+      ],
+      "env": {
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "TZ": "UTC",
+        "APP_TIMEOUT_S": "45"
+      }
+    }
+  },
+  "supported_changes": [
+    {
+      "id": "CH_PIN_URLLIB3_126",
+      "kind": "package_pin",
+      "package": "urllib3",
+      "version": "1.26.18",
+      "label": "Pin urllib3 to 1.26.18",
+      "rationale": "Restore the attribute that this code path reads.",
+      "target": {
+        "section": "packages",
+        "key": "urllib3"
+      }
+    },
+    {
+      "id": "CH_TIMEOUT_30",
+      "kind": "env_var",
+      "env_key": "APP_TIMEOUT_S",
+      "value": "30",
+      "label": "Set APP_TIMEOUT_S=30",
+      "rationale": "Match the baseline timeout.",
+      "target": {
+        "section": "settings",
+        "key": "APP_TIMEOUT_S"
+      }
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "run_id": "verification-20261130T141835-942a76",
+  "case_id": "bench_packaging_legacy",
+  "kind": "verification",
+  "label": "Verify: Pin packaging to 21.3",
+  "created_at": "2026-11-30T14:18:35Z",
+  "test": {
+    "name": "test_legacy_version_string_is_recognised",
+    "file": "tests/test_version_gate.py",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_version_gate.py::test_legacy_version_string_is_recognised",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "expected_baseline": "pass",
+    "expected_failing": "fail"
+  },
+  "environment": {
+    "base_image": "python:3.11-slim",
+    "install": [
+      "packaging==21.3",
+      "pytest==7.4.4"
+    ],
+    "env": {
+      "LC_ALL": "C.UTF-8",
+      "LANG": "C.UTF-8",
+      "TZ": "Asia/Kolkata",
+      "APP_REGION": "us-east-1"
+    }
+  },
+  "app_revision": "43fc67b0eaff",
+  "result": {
+    "status": "completed",
+    "test_outcome": "pass",
+    "exit_code": 0,
+    "duration_ms": 2740,
+    "runner": "docker",
+    "image_ref": "cfgreplay/bench_packaging_legacy:7c46dc2dd4",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_version_gate.py::test_legacy_version_string_is_recognised",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "note": null
+  },
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_version_gate.py .                                             [100%]\n\n=============================== warnings summary ===============================\ntests/test_version_gate.py::test_legacy_version_string_is_recognised\n  /usr/local/lib/python3.11/site-packages/packaging/version.py:111: DeprecationWarning: Creating a LegacyVersion has been deprecated and will be removed in the next major release\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 1 passed, 1 warning in 0.01s =========================",
+  "stderr": "",
+  "snapshot": {
+    "schema_version": 1,
+    "captured_at": "2026-11-30T14:18:34Z",
+    "source": "docker-run",
+    "python": {
+      "version": "3.11.18",
+      "implementation": "CPython",
+      "executable": "/usr/local/bin/python"
+    },
+    "platform": {
+      "image": "python:3.11-slim",
+      "os": "Linux 6.1.189+",
+      "arch": "x86_64"
+    },
+    "packages": {
+      "iniconfig": "2.3.1",
+      "packaging": "21.3",
+      "pip": "24.0",
+      "pluggy": "1.7.0",
+      "pyparsing": "3.3.3",
+      "pytest": "7.4.4",
+      "setuptools": "79.0.1",
+      "wheel": "0.46.3"
+    },
+    "locale": {
+      "LC_ALL": "C.UTF-8",
+      "LANG": "C.UTF-8",
+      "preferred_encoding": "UTF-8",
+      "setlocale": "en_US.UTF-8"
+    },
+    "timezone": {
+      "TZ": "Asia/Kolkata",
+      "resolved": "IST"
+    },
+    "settings": {
+      "APP_REGION": "us-east-1"
+    }
+  },
+  "snapshot_error": null,
+  "change_id": "CH_PIN_PACKAGING_213",
+  "change_label": "Pin packaging to 21.3",
+  "change_kind": "package_pin",
+  "log": {
+    "total_lines": 14,
+    "truncated": false,
+    "failed_tests": [],
+    "error_line_refs": [],
+    "summary_line": "========================= 1 passed, 1 warning in 0.01s =========================",
+    "lines": [
+      {
+        "ref": "L1",
+        "number": 1,
+        "text": "============================= test session starts =============================="
+      },
+      {
+        "ref": "L2",
+        "number": 2,
+        "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+      },
+      {
+        "ref": "L3",
+        "number": 3,
+        "text": "rootdir: /work"
+      },
+      {
+        "ref": "L4",
+        "number": 4,
+        "text": "collected 1 item"
+      },
+      {
+        "ref": "L5",
+        "number": 5,
+        "text": ""
+      },
+      {
+        "ref": "L6",
+        "number": 6,
+        "text": "tests/test_version_gate.py .                                             [100%]"
+      },
+      {
+        "ref": "L7",
+        "number": 7,
+        "text": ""
+      },
+      {
+        "ref": "L8",
+        "number": 8,
+        "text": "=============================== warnings summary ==============================="
+      },
+      {
+        "ref": "L9",
+        "number": 9,
+        "text": "tests/test_version_gate.py::test_legacy_version_string_is_recognised"
+      },
+      {
+        "ref": "L10",
+        "number": 10,
+        "text": "  /usr/local/lib/python3.11/site-packages/packaging/version.py:111: DeprecationWarning: Creating a LegacyVersion has been deprecated and will be removed in the next major release"
+      },
+      {
+        "ref": "L11",
+        "number": 11,
+        "text": "    warnings.warn("
+      },
+      {
+        "ref": "L12",
+        "number": 12,
+        "text": ""
+      },
+      {
+        "ref": "L13",
+        "number": 13,
+        "text": "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html"
+      },
+      {
+        "ref": "L14",
+        "number": 14,
+        "text": "========================= 1 passed, 1 warning in 0.01s ========================="
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0
+report-client deps: httpx 0.28.1
+rootdir: /work
+plugins: anyio-4.16.0
+collected 1 item
+
+tests/test_httpx_client.py F                                             [100%]
+
+=================================== FAILURES ===================================
+___________________ test_report_client_accepts_proxy_config ____________________
+
+    def test_report_client_accepts_proxy_config():
+>       client = make_client("http://proxy.internal:8080")
+
+tests/test_httpx_client.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+proxy_url = 'http://proxy.internal:8080'
+
+    def make_client(proxy_url: str) -> httpx.Client:
+        """Build a client that routes traffic through the corporate proxy."""
+>       return httpx.Client(proxies=proxy_url, timeout=DEFAULT_TIMEOUT)
+E       TypeError: Client.__init__() got an unexpected keyword argument 'proxies'
+
+report/client.py:9: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_httpx_client.py::test_report_client_accepts_proxy_config - ...
+============================== 1 failed in 0.07s ===============================

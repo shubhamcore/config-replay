@@ -1,0 +1,1912 @@
+{
+  "case_id": "bench_timezone_report",
+  "title": "Daily report: local timezone shifts the day boundary",
+  "summary": "The report derives its date in local time; a far-off timezone moves the timestamp to the previous day.",
+  "family": "timezone",
+  "runnable": true,
+  "captured_at": "2026-11-30T14:01:34Z",
+  "runs": {
+    "baseline": {
+      "run_id": "baseline-20261130T140131-905468",
+      "case_id": "bench_timezone_report",
+      "kind": "baseline",
+      "label": "Baseline",
+      "created_at": "2026-11-30T14:01:31Z",
+      "test": {
+        "name": "test_reporting_date_matches_utc_day",
+        "file": "tests/test_daily_report.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_daily_report.py::test_reporting_date_matches_utc_day",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "pass",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "UTC",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "e170d17c5393",
+      "result": {
+        "status": "completed",
+        "test_outcome": "pass",
+        "exit_code": 0,
+        "duration_ms": 2793,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_timezone_report:49af69be31",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_daily_report.py::test_reporting_date_matches_utc_day",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_daily_report.py .                                             [100%]\n\n============================== 1 passed in 0.01s ===============================",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T14:01:30Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.1.189+",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "log": {
+        "total_lines": 8,
+        "truncated": false,
+        "failed_tests": [],
+        "error_line_refs": [],
+        "summary_line": "============================== 1 passed in 0.01s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_daily_report.py .                                             [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "============================== 1 passed in 0.01s ==============================="
+          }
+        ]
+      }
+    },
+    "failing": {
+      "run_id": "failing-20261130T140134-98a39d",
+      "case_id": "bench_timezone_report",
+      "kind": "failing",
+      "label": "Failing env",
+      "created_at": "2026-11-30T14:01:34Z",
+      "test": {
+        "name": "test_reporting_date_matches_utc_day",
+        "file": "tests/test_daily_report.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_daily_report.py::test_reporting_date_matches_utc_day",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "pass",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "America/Los_Angeles",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "e170d17c5393",
+      "result": {
+        "status": "completed",
+        "test_outcome": "fail",
+        "exit_code": 1,
+        "duration_ms": 2100,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_timezone_report:476814399c",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_daily_report.py::test_reporting_date_matches_utc_day",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_daily_report.py F                                             [100%]\n\n=================================== FAILURES ===================================\n_____________________ test_reporting_date_matches_utc_day ______________________\n\n    def test_reporting_date_matches_utc_day():\n>       assert reporting_date(SAMPLE_TS) == \"2024-03-01\"\nE       AssertionError: assert '2024-02-29' == '2024-03-01'\nE         - 2024-03-01\nE         + 2024-02-29\n\ntests/test_daily_report.py:8: AssertionError\n----------------------------- Captured stdout call -----------------------------\n[daily-report] TZ=America/Los_Angeles local=2024-02-29T18:00:00-08:00\n=========================== short test summary info ============================\nFAILED tests/test_daily_report.py::test_reporting_date_matches_utc_day - Asse...\n============================== 1 failed in 0.02s ===============================",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T14:01:33Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.1.189+",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "America/Los_Angeles",
+          "resolved": "PST"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "log": {
+        "total_lines": 22,
+        "truncated": false,
+        "failed_tests": [
+          "tests/test_daily_report.py::test_reporting_date_matches_utc_day"
+        ],
+        "error_line_refs": [
+          "L13",
+          "L14",
+          "L15"
+        ],
+        "summary_line": "============================== 1 failed in 0.02s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_daily_report.py F                                             [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "=================================== FAILURES ==================================="
+          },
+          {
+            "ref": "L9",
+            "number": 9,
+            "text": "_____________________ test_reporting_date_matches_utc_day ______________________"
+          },
+          {
+            "ref": "L10",
+            "number": 10,
+            "text": ""
+          },
+          {
+            "ref": "L11",
+            "number": 11,
+            "text": "    def test_reporting_date_matches_utc_day():"
+          },
+          {
+            "ref": "L12",
+            "number": 12,
+            "text": ">       assert reporting_date(SAMPLE_TS) == \"2024-03-01\""
+          },
+          {
+            "ref": "L13",
+            "number": 13,
+            "text": "E       AssertionError: assert '2024-02-29' == '2024-03-01'"
+          },
+          {
+            "ref": "L14",
+            "number": 14,
+            "text": "E         - 2024-03-01"
+          },
+          {
+            "ref": "L15",
+            "number": 15,
+            "text": "E         + 2024-02-29"
+          },
+          {
+            "ref": "L16",
+            "number": 16,
+            "text": ""
+          },
+          {
+            "ref": "L17",
+            "number": 17,
+            "text": "tests/test_daily_report.py:8: AssertionError"
+          },
+          {
+            "ref": "L18",
+            "number": 18,
+            "text": "----------------------------- Captured stdout call -----------------------------"
+          },
+          {
+            "ref": "L19",
+            "number": 19,
+            "text": "[daily-report] TZ=America/Los_Angeles local=2024-02-29T18:00:00-08:00"
+          },
+          {
+            "ref": "L20",
+            "number": 20,
+            "text": "=========================== short test summary info ============================"
+          },
+          {
+            "ref": "L21",
+            "number": 21,
+            "text": "FAILED tests/test_daily_report.py::test_reporting_date_matches_utc_day - Asse..."
+          },
+          {
+            "ref": "L22",
+            "number": 22,
+            "text": "============================== 1 failed in 0.02s ==============================="
+          }
+        ]
+      }
+    }
+  },
+  "verifications": [
+    {
+      "run_id": "verification-20261130T235259-b4c55b",
+      "case_id": "bench_timezone_report",
+      "kind": "verification",
+      "label": "Verify: Set TZ=UTC",
+      "created_at": "2026-11-30T23:52:59Z",
+      "test": {
+        "name": "test_reporting_date_matches_utc_day",
+        "file": "tests/test_daily_report.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_daily_report.py::test_reporting_date_matches_utc_day",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "pass",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "UTC",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "e170d17c5393",
+      "result": {
+        "status": "completed",
+        "test_outcome": "pass",
+        "exit_code": 0,
+        "duration_ms": 1869,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_timezone_report:49af69be31",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_daily_report.py::test_reporting_date_matches_utc_day",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_daily_report.py .                                             [100%]\n\n============================== 1 passed in 0.08s ===============================",
+      "stderr": "WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T23:52:59Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.18.33.2-microsoft-standard-WSL2",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "change_id": "CH_TZ_UTC",
+      "change_label": "Set TZ=UTC",
+      "change_kind": "env_var",
+      "log": {
+        "total_lines": 9,
+        "truncated": false,
+        "failed_tests": [],
+        "error_line_refs": [],
+        "summary_line": "============================== 1 passed in 0.08s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_daily_report.py .                                             [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "============================== 1 passed in 0.08s ==============================="
+          },
+          {
+            "ref": "L9",
+            "number": 9,
+            "text": "WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap."
+          }
+        ]
+      },
+      "verdict": "Verified for this test",
+      "verdict_key": "verified",
+      "parent_run_id": "failing-20261130T140134-98a39d",
+      "verification_diff": {
+        "before_label": "Failing env",
+        "after_label": "Verification (Set TZ=UTC)",
+        "diffs": [
+          {
+            "id": "D01",
+            "section": "platform",
+            "key": "os",
+            "change": "changed",
+            "before": "Linux 6.1.189+",
+            "after": "Linux 6.18.33.2-microsoft-standard-WSL2",
+            "label": "platform \u2192 os",
+            "before_display": "Linux 6.1.189+",
+            "after_display": "Linux 6.18.33.2-microsoft-standard-WSL2"
+          },
+          {
+            "id": "D02",
+            "section": "timezone",
+            "key": "TZ",
+            "change": "changed",
+            "before": "America/Los_Angeles",
+            "after": "UTC",
+            "label": "timezone \u2192 TZ",
+            "before_display": "America/Los_Angeles",
+            "after_display": "UTC"
+          },
+          {
+            "id": "D03",
+            "section": "timezone",
+            "key": "resolved",
+            "change": "changed",
+            "before": "PST",
+            "after": "UTC",
+            "label": "timezone \u2192 resolved",
+            "before_display": "PST",
+            "after_display": "UTC"
+          }
+        ],
+        "summary": {
+          "counts": {
+            "changed": 3,
+            "added": 0,
+            "removed": 0,
+            "unavailable": 0
+          },
+          "total": 3,
+          "material": 3,
+          "text": "3 differences: 3 changed."
+        }
+      }
+    },
+    {
+      "run_id": "verification-20261130T142226-da76a4",
+      "case_id": "bench_timezone_report",
+      "kind": "verification",
+      "label": "Verify: Set TZ=UTC",
+      "created_at": "2026-11-30T14:22:26Z",
+      "test": {
+        "name": "test_reporting_date_matches_utc_day",
+        "file": "tests/test_daily_report.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_daily_report.py::test_reporting_date_matches_utc_day",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "pass",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "UTC",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "e170d17c5393",
+      "result": {
+        "status": "completed",
+        "test_outcome": "pass",
+        "exit_code": 0,
+        "duration_ms": 2982,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_timezone_report:49af69be31",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_daily_report.py::test_reporting_date_matches_utc_day",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_daily_report.py .                                             [100%]\n\n============================== 1 passed in 0.01s ===============================",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T14:22:25Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.1.189+",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "change_id": "CH_TZ_UTC",
+      "change_label": "Set TZ=UTC",
+      "change_kind": "env_var",
+      "log": {
+        "total_lines": 8,
+        "truncated": false,
+        "failed_tests": [],
+        "error_line_refs": [],
+        "summary_line": "============================== 1 passed in 0.01s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_daily_report.py .                                             [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "============================== 1 passed in 0.01s ==============================="
+          }
+        ]
+      },
+      "verdict": "Verified for this test",
+      "verdict_key": "verified",
+      "verification_diff": {
+        "before_label": "Failing env",
+        "after_label": "Verification (Set TZ=UTC)",
+        "diffs": [
+          {
+            "id": "D01",
+            "section": "timezone",
+            "key": "TZ",
+            "change": "changed",
+            "before": "America/Los_Angeles",
+            "after": "UTC",
+            "label": "timezone \u2192 TZ",
+            "before_display": "America/Los_Angeles",
+            "after_display": "UTC"
+          },
+          {
+            "id": "D02",
+            "section": "timezone",
+            "key": "resolved",
+            "change": "changed",
+            "before": "PST",
+            "after": "UTC",
+            "label": "timezone \u2192 resolved",
+            "before_display": "PST",
+            "after_display": "UTC"
+          }
+        ],
+        "summary": {
+          "counts": {
+            "changed": 2,
+            "added": 0,
+            "removed": 0,
+            "unavailable": 0
+          },
+          "total": 2,
+          "material": 2,
+          "text": "2 differences: 2 changed."
+        }
+      }
+    },
+    {
+      "run_id": "verification-20261130T141947-2acbea",
+      "case_id": "bench_timezone_report",
+      "kind": "verification",
+      "label": "Verify: Set TZ=UTC",
+      "created_at": "2026-11-30T14:19:47Z",
+      "test": {
+        "name": "test_reporting_date_matches_utc_day",
+        "file": "tests/test_daily_report.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_daily_report.py::test_reporting_date_matches_utc_day",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "pass",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "UTC",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "e170d17c5393",
+      "result": {
+        "status": "completed",
+        "test_outcome": "pass",
+        "exit_code": 0,
+        "duration_ms": 2734,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_timezone_report:49af69be31",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_daily_report.py::test_reporting_date_matches_utc_day",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_daily_report.py .                                             [100%]\n\n============================== 1 passed in 0.01s ===============================",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T14:19:46Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.1.189+",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "change_id": "CH_TZ_UTC",
+      "change_label": "Set TZ=UTC",
+      "change_kind": "env_var",
+      "log": {
+        "total_lines": 8,
+        "truncated": false,
+        "failed_tests": [],
+        "error_line_refs": [],
+        "summary_line": "============================== 1 passed in 0.01s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_daily_report.py .                                             [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "============================== 1 passed in 0.01s ==============================="
+          }
+        ]
+      },
+      "verdict": "Verified for this test",
+      "verdict_key": "verified",
+      "verification_diff": {
+        "before_label": "Failing env",
+        "after_label": "Verification (Set TZ=UTC)",
+        "diffs": [
+          {
+            "id": "D01",
+            "section": "timezone",
+            "key": "TZ",
+            "change": "changed",
+            "before": "America/Los_Angeles",
+            "after": "UTC",
+            "label": "timezone \u2192 TZ",
+            "before_display": "America/Los_Angeles",
+            "after_display": "UTC"
+          },
+          {
+            "id": "D02",
+            "section": "timezone",
+            "key": "resolved",
+            "change": "changed",
+            "before": "PST",
+            "after": "UTC",
+            "label": "timezone \u2192 resolved",
+            "before_display": "PST",
+            "after_display": "UTC"
+          }
+        ],
+        "summary": {
+          "counts": {
+            "changed": 2,
+            "added": 0,
+            "removed": 0,
+            "unavailable": 0
+          },
+          "total": 2,
+          "material": 2,
+          "text": "2 differences: 2 changed."
+        }
+      }
+    },
+    {
+      "run_id": "verification-20261130T141845-4922c3",
+      "case_id": "bench_timezone_report",
+      "kind": "verification",
+      "label": "Verify: Set TZ=UTC",
+      "created_at": "2026-11-30T14:18:45Z",
+      "test": {
+        "name": "test_reporting_date_matches_utc_day",
+        "file": "tests/test_daily_report.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_daily_report.py::test_reporting_date_matches_utc_day",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "pass",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "UTC",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "e170d17c5393",
+      "result": {
+        "status": "completed",
+        "test_outcome": "pass",
+        "exit_code": 0,
+        "duration_ms": 2892,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_timezone_report:49af69be31",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_daily_report.py::test_reporting_date_matches_utc_day",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_daily_report.py .                                             [100%]\n\n============================== 1 passed in 0.01s ===============================",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T14:18:44Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.1.189+",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "change_id": "CH_TZ_UTC",
+      "change_label": "Set TZ=UTC",
+      "change_kind": "env_var",
+      "log": {
+        "total_lines": 8,
+        "truncated": false,
+        "failed_tests": [],
+        "error_line_refs": [],
+        "summary_line": "============================== 1 passed in 0.01s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_daily_report.py .                                             [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "============================== 1 passed in 0.01s ==============================="
+          }
+        ]
+      },
+      "verdict": "Verified for this test",
+      "verdict_key": "verified",
+      "verification_diff": {
+        "before_label": "Failing env",
+        "after_label": "Verification (Set TZ=UTC)",
+        "diffs": [
+          {
+            "id": "D01",
+            "section": "timezone",
+            "key": "TZ",
+            "change": "changed",
+            "before": "America/Los_Angeles",
+            "after": "UTC",
+            "label": "timezone \u2192 TZ",
+            "before_display": "America/Los_Angeles",
+            "after_display": "UTC"
+          },
+          {
+            "id": "D02",
+            "section": "timezone",
+            "key": "resolved",
+            "change": "changed",
+            "before": "PST",
+            "after": "UTC",
+            "label": "timezone \u2192 resolved",
+            "before_display": "PST",
+            "after_display": "UTC"
+          }
+        ],
+        "summary": {
+          "counts": {
+            "changed": 2,
+            "added": 0,
+            "removed": 0,
+            "unavailable": 0
+          },
+          "total": 2,
+          "material": 2,
+          "text": "2 differences: 2 changed."
+        }
+      }
+    },
+    {
+      "run_id": "verification-20261130T141412-8abf30",
+      "case_id": "bench_timezone_report",
+      "kind": "verification",
+      "label": "Verify: Set TZ=UTC",
+      "created_at": "2026-11-30T14:14:12Z",
+      "test": {
+        "name": "test_reporting_date_matches_utc_day",
+        "file": "tests/test_daily_report.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_daily_report.py::test_reporting_date_matches_utc_day",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "pass",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "UTC",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "e170d17c5393",
+      "result": {
+        "status": "completed",
+        "test_outcome": "pass",
+        "exit_code": 0,
+        "duration_ms": 2906,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_timezone_report:49af69be31",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_daily_report.py::test_reporting_date_matches_utc_day",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_daily_report.py .                                             [100%]\n\n============================== 1 passed in 0.01s ===============================",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T14:14:11Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.1.189+",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "change_id": "CH_TZ_UTC",
+      "change_label": "Set TZ=UTC",
+      "change_kind": "env_var",
+      "log": {
+        "total_lines": 8,
+        "truncated": false,
+        "failed_tests": [],
+        "error_line_refs": [],
+        "summary_line": "============================== 1 passed in 0.01s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_daily_report.py .                                             [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "============================== 1 passed in 0.01s ==============================="
+          }
+        ]
+      },
+      "verdict": "Verified for this test",
+      "verdict_key": "verified",
+      "verification_diff": {
+        "before_label": "Failing env",
+        "after_label": "Verification (Set TZ=UTC)",
+        "diffs": [
+          {
+            "id": "D01",
+            "section": "timezone",
+            "key": "TZ",
+            "change": "changed",
+            "before": "America/Los_Angeles",
+            "after": "UTC",
+            "label": "timezone \u2192 TZ",
+            "before_display": "America/Los_Angeles",
+            "after_display": "UTC"
+          },
+          {
+            "id": "D02",
+            "section": "timezone",
+            "key": "resolved",
+            "change": "changed",
+            "before": "PST",
+            "after": "UTC",
+            "label": "timezone \u2192 resolved",
+            "before_display": "PST",
+            "after_display": "UTC"
+          }
+        ],
+        "summary": {
+          "counts": {
+            "changed": 2,
+            "added": 0,
+            "removed": 0,
+            "unavailable": 0
+          },
+          "total": 2,
+          "material": 2,
+          "text": "2 differences: 2 changed."
+        }
+      }
+    },
+    {
+      "run_id": "verification-20261130T141253-528a5f",
+      "case_id": "bench_timezone_report",
+      "kind": "verification",
+      "label": "Verify: Set TZ=UTC",
+      "created_at": "2026-11-30T14:12:53Z",
+      "test": {
+        "name": "test_reporting_date_matches_utc_day",
+        "file": "tests/test_daily_report.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_daily_report.py::test_reporting_date_matches_utc_day",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "pass",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "UTC",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "e170d17c5393",
+      "result": {
+        "status": "completed",
+        "test_outcome": "pass",
+        "exit_code": 0,
+        "duration_ms": 3087,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_timezone_report:49af69be31",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_daily_report.py::test_reporting_date_matches_utc_day",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_daily_report.py .                                             [100%]\n\n============================== 1 passed in 0.01s ===============================",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T14:12:52Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.1.189+",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "change_id": "CH_TZ_UTC",
+      "change_label": "Set TZ=UTC",
+      "change_kind": "env_var",
+      "log": {
+        "total_lines": 8,
+        "truncated": false,
+        "failed_tests": [],
+        "error_line_refs": [],
+        "summary_line": "============================== 1 passed in 0.01s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_daily_report.py .                                             [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "============================== 1 passed in 0.01s ==============================="
+          }
+        ]
+      },
+      "verdict": "Verified for this test",
+      "verdict_key": "verified",
+      "verification_diff": {
+        "before_label": "Failing env",
+        "after_label": "Verification (Set TZ=UTC)",
+        "diffs": [
+          {
+            "id": "D01",
+            "section": "timezone",
+            "key": "TZ",
+            "change": "changed",
+            "before": "America/Los_Angeles",
+            "after": "UTC",
+            "label": "timezone \u2192 TZ",
+            "before_display": "America/Los_Angeles",
+            "after_display": "UTC"
+          },
+          {
+            "id": "D02",
+            "section": "timezone",
+            "key": "resolved",
+            "change": "changed",
+            "before": "PST",
+            "after": "UTC",
+            "label": "timezone \u2192 resolved",
+            "before_display": "PST",
+            "after_display": "UTC"
+          }
+        ],
+        "summary": {
+          "counts": {
+            "changed": 2,
+            "added": 0,
+            "removed": 0,
+            "unavailable": 0
+          },
+          "total": 2,
+          "material": 2,
+          "text": "2 differences: 2 changed."
+        }
+      }
+    },
+    {
+      "run_id": "verification-20261130T141000-23893b",
+      "case_id": "bench_timezone_report",
+      "kind": "verification",
+      "label": "Verify: Set TZ=UTC",
+      "created_at": "2026-11-30T14:10:00Z",
+      "test": {
+        "name": "test_reporting_date_matches_utc_day",
+        "file": "tests/test_daily_report.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_daily_report.py::test_reporting_date_matches_utc_day",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "pass",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "UTC",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "e170d17c5393",
+      "result": {
+        "status": "completed",
+        "test_outcome": "pass",
+        "exit_code": 0,
+        "duration_ms": 2775,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_timezone_report:49af69be31",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_daily_report.py::test_reporting_date_matches_utc_day",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_daily_report.py .                                             [100%]\n\n============================== 1 passed in 0.01s ===============================",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T14:09:59Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.1.189+",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "change_id": "CH_TZ_UTC",
+      "change_label": "Set TZ=UTC",
+      "change_kind": "env_var",
+      "log": {
+        "total_lines": 8,
+        "truncated": false,
+        "failed_tests": [],
+        "error_line_refs": [],
+        "summary_line": "============================== 1 passed in 0.01s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_daily_report.py .                                             [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "============================== 1 passed in 0.01s ==============================="
+          }
+        ]
+      },
+      "verdict": "Verified for this test",
+      "verdict_key": "verified",
+      "verification_diff": {
+        "before_label": "Failing env",
+        "after_label": "Verification (Set TZ=UTC)",
+        "diffs": [
+          {
+            "id": "D01",
+            "section": "timezone",
+            "key": "TZ",
+            "change": "changed",
+            "before": "America/Los_Angeles",
+            "after": "UTC",
+            "label": "timezone \u2192 TZ",
+            "before_display": "America/Los_Angeles",
+            "after_display": "UTC"
+          },
+          {
+            "id": "D02",
+            "section": "timezone",
+            "key": "resolved",
+            "change": "changed",
+            "before": "PST",
+            "after": "UTC",
+            "label": "timezone \u2192 resolved",
+            "before_display": "PST",
+            "after_display": "UTC"
+          }
+        ],
+        "summary": {
+          "counts": {
+            "changed": 2,
+            "added": 0,
+            "removed": 0,
+            "unavailable": 0
+          },
+          "total": 2,
+          "material": 2,
+          "text": "2 differences: 2 changed."
+        }
+      }
+    },
+    {
+      "run_id": "verification-20261130T140800-eca6b3",
+      "case_id": "bench_timezone_report",
+      "kind": "verification",
+      "label": "Verify: Set TZ=UTC",
+      "created_at": "2026-11-30T14:08:00Z",
+      "test": {
+        "name": "test_reporting_date_matches_utc_day",
+        "file": "tests/test_daily_report.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_daily_report.py::test_reporting_date_matches_utc_day",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "expected_baseline": "pass",
+        "expected_failing": "fail"
+      },
+      "environment": {
+        "base_image": "python:3.11-slim",
+        "install": [
+          "pytest==7.4.4"
+        ],
+        "env": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "TZ": "UTC",
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "app_revision": "e170d17c5393",
+      "result": {
+        "status": "completed",
+        "test_outcome": "pass",
+        "exit_code": 0,
+        "duration_ms": 3426,
+        "runner": "docker",
+        "image_ref": "cfgreplay/bench_timezone_report:49af69be31",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_daily_report.py::test_reporting_date_matches_utc_day",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "note": null
+      },
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_daily_report.py .                                             [100%]\n\n============================== 1 passed in 0.01s ===============================",
+      "stderr": "",
+      "snapshot": {
+        "schema_version": 1,
+        "captured_at": "2026-11-30T14:07:59Z",
+        "source": "docker-run",
+        "python": {
+          "version": "3.11.18",
+          "implementation": "CPython",
+          "executable": "/usr/local/bin/python"
+        },
+        "platform": {
+          "image": "python:3.11-slim",
+          "os": "Linux 6.1.189+",
+          "arch": "x86_64"
+        },
+        "packages": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pip": "24.0",
+          "pluggy": "1.7.0",
+          "pytest": "7.4.4",
+          "setuptools": "79.0.1",
+          "wheel": "0.46.3"
+        },
+        "locale": {
+          "LC_ALL": "C.UTF-8",
+          "LANG": "C.UTF-8",
+          "preferred_encoding": "UTF-8",
+          "setlocale": "en_US.UTF-8"
+        },
+        "timezone": {
+          "TZ": "UTC",
+          "resolved": "UTC"
+        },
+        "settings": {
+          "APP_REGION": "us-east-1"
+        }
+      },
+      "snapshot_error": null,
+      "change_id": "CH_TZ_UTC",
+      "change_label": "Set TZ=UTC",
+      "change_kind": "env_var",
+      "log": {
+        "total_lines": 8,
+        "truncated": false,
+        "failed_tests": [],
+        "error_line_refs": [],
+        "summary_line": "============================== 1 passed in 0.01s ===============================",
+        "lines": [
+          {
+            "ref": "L1",
+            "number": 1,
+            "text": "============================= test session starts =============================="
+          },
+          {
+            "ref": "L2",
+            "number": 2,
+            "text": "platform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0"
+          },
+          {
+            "ref": "L3",
+            "number": 3,
+            "text": "rootdir: /work"
+          },
+          {
+            "ref": "L4",
+            "number": 4,
+            "text": "collected 1 item"
+          },
+          {
+            "ref": "L5",
+            "number": 5,
+            "text": ""
+          },
+          {
+            "ref": "L6",
+            "number": 6,
+            "text": "tests/test_daily_report.py .                                             [100%]"
+          },
+          {
+            "ref": "L7",
+            "number": 7,
+            "text": ""
+          },
+          {
+            "ref": "L8",
+            "number": 8,
+            "text": "============================== 1 passed in 0.01s ==============================="
+          }
+        ]
+      },
+      "verdict": "Verified for this test",
+      "verdict_key": "verified",
+      "verification_diff": {
+        "before_label": "Failing env",
+        "after_label": "Verification (Set TZ=UTC)",
+        "diffs": [
+          {
+            "id": "D01",
+            "section": "timezone",
+            "key": "TZ",
+            "change": "changed",
+            "before": "America/Los_Angeles",
+            "after": "UTC",
+            "label": "timezone \u2192 TZ",
+            "before_display": "America/Los_Angeles",
+            "after_display": "UTC"
+          },
+          {
+            "id": "D02",
+            "section": "timezone",
+            "key": "resolved",
+            "change": "changed",
+            "before": "PST",
+            "after": "UTC",
+            "label": "timezone \u2192 resolved",
+            "before_display": "PST",
+            "after_display": "UTC"
+          }
+        ],
+        "summary": {
+          "counts": {
+            "changed": 2,
+            "added": 0,
+            "removed": 0,
+            "unavailable": 0
+          },
+          "total": 2,
+          "material": 2,
+          "text": "2 differences: 2 changed."
+        }
+      }
+    }
+  ],
+  "diagnosis": {
+    "created_at": "2026-11-30T14:22:23Z",
+    "mode": "heuristic",
+    "ai_status": {
+      "configured": false,
+      "available": false,
+      "model": null,
+      "reason": {
+        "unconfigured": "AI diagnosis unavailable \u2014 set CFG_AI_BASE_URL, CFG_AI_API_KEY, CFG_AI_MODEL to enable it."
+      }
+    },
+    "heuristic": {
+      "hypotheses": [
+        {
+          "cause": "timezone \u2192 TZ differs between the environments (UTC \u2192 America/Los_Angeles), and the failure log mentions it.",
+          "evidence_diff_ids": [
+            "D01"
+          ],
+          "evidence_log_refs": [
+            "L19"
+          ],
+          "explanation": "Heuristic match: scored 3 from log tokens america, los_angeles, tz. The failing environment has TZ=America/Los_Angeles where the baseline has UTC.",
+          "source": "heuristic",
+          "score": 3,
+          "proposed_change_id": "CH_TZ_UTC"
+        }
+      ],
+      "insufficient_evidence": false,
+      "reason": null,
+      "scores": [
+        {
+          "diff_id": "D01",
+          "score": 3,
+          "matched": [
+            "america",
+            "los_angeles",
+            "tz"
+          ]
+        },
+        {
+          "diff_id": "D02",
+          "score": 0,
+          "matched": []
+        }
+      ]
+    },
+    "ai": {
+      "status": "unavailable",
+      "hypotheses": [],
+      "insufficient_evidence": false,
+      "reason": "Non-AI baseline requested; AI diagnosis not run.",
+      "validation_notes": []
+    }
+  },
+  "app_revision": "e170d17c5393"
+}

@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.13, pytest-7.4.4, pluggy-1.3.0
+rootdir: /srv/reporting
+collected 1 item
+
+tests/test_currency.py F                                                  [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_currency_rounding_eur __________________________
+
+    def test_currency_rounding_eur():
+        rates = load_rates("EUR")
+>       assert round_total(rates) == "1234.56"
+
+tests/test_currency.py:8:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E       AssertionError: assert '1234.57' == '1234.56'
+E        +  where '1234.57' = round_total({...})
+
+tests/test_currency.py:9: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_currency.py::test_currency_rounding_eur - AssertionError: a...
+============================== 1 failed in 0.41s ===============================

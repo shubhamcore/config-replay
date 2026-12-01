@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "bench_timezone_report",
+  "title": "Daily report: local timezone shifts the day boundary",
+  "summary": "The failing env runs with TZ=America/Los_Angeles; the report derives its date in local time, so 2024-03-01T02:00Z becomes 2024-02-29.",
+  "family": "timezone",
+  "runnable": true,
+  "test": {
+    "name": "test_reporting_date_matches_utc_day",
+    "file": "tests/test_daily_report.py",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_daily_report.py::test_reporting_date_matches_utc_day",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "expected_baseline": "pass",
+    "expected_failing": "fail"
+  },
+  "variants": {
+    "baseline": {
+      "base_image": "python:3.11-slim",
+      "install": [
+        "pytest==7.4.4"
+      ],
+      "env": {
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "TZ": "UTC",
+        "APP_REGION": "us-east-1"
+      }
+    },
+    "failing": {
+      "base_image": "python:3.11-slim",
+      "install": [
+        "pytest==7.4.4"
+      ],
+      "env": {
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "TZ": "America/Los_Angeles",
+        "APP_REGION": "us-east-1"
+      }
+    }
+  },
+  "supported_changes": [
+    {
+      "id": "CH_TZ_UTC",
+      "kind": "env_var",
+      "env_key": "TZ",
+      "value": "UTC",
+      "label": "Set TZ=UTC",
+      "rationale": "Align local time with UTC.",
+      "target": {
+        "section": "timezone",
+        "key": "TZ"
+      }
+    },
+    {
+      "id": "CH_REGION_EU",
+      "kind": "env_var",
+      "env_key": "APP_REGION",
+      "value": "eu-west-1",
+      "label": "Set APP_REGION=eu-west-1",
+      "rationale": "Match a common baseline region.",
+      "target": {
+        "section": "settings",
+        "key": "APP_REGION"
+      }
+    }
+  ]
+}

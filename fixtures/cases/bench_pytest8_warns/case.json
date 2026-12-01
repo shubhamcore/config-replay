@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "bench_pytest8_warns",
+  "title": "Warning audit: pytest.warns(None) removed in pytest 8",
+  "summary": "pytest 8.0.0 turned the deprecated pytest.warns(None) usage into a hard error; the baseline pins pytest 7.4.4, where it only warns.",
+  "family": "dependency",
+  "runnable": true,
+  "test": {
+    "name": "test_clean_callable_emits_no_warnings",
+    "file": "tests/test_warning_audit.py",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_warning_audit.py::test_clean_callable_emits_no_warnings",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "expected_baseline": "pass",
+    "expected_failing": "fail"
+  },
+  "variants": {
+    "baseline": {
+      "base_image": "python:3.11-slim",
+      "install": [
+        "pytest==7.4.4"
+      ],
+      "env": {
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "TZ": "UTC",
+        "APP_REGION": "us-east-1"
+      }
+    },
+    "failing": {
+      "base_image": "python:3.11-slim",
+      "install": [
+        "pytest==8.0.0"
+      ],
+      "env": {
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "TZ": "Asia/Tokyo",
+        "APP_REGION": "us-east-1"
+      }
+    }
+  },
+  "supported_changes": [
+    {
+      "id": "CH_PIN_PYTEST_7",
+      "kind": "package_pin",
+      "package": "pytest",
+      "version": "7.4.4",
+      "label": "Pin pytest to 7.4.4",
+      "rationale": "Restore the API the audit test uses.",
+      "target": {
+        "section": "packages",
+        "key": "pytest"
+      }
+    },
+    {
+      "id": "CH_TZ_UTC",
+      "kind": "env_var",
+      "env_key": "TZ",
+      "value": "UTC",
+      "label": "Set TZ=UTC",
+      "rationale": "Match the baseline timezone.",
+      "target": {
+        "section": "timezone",
+        "key": "TZ"
+      }
+    }
+  ]
+}

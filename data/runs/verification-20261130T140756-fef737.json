@@ -1,0 +1,220 @@
+{
+  "run_id": "verification-20261130T140756-fef737",
+  "case_id": "bench_python_39_union",
+  "kind": "verification",
+  "label": "Verify: Use Python 3.10 (baseline image)",
+  "created_at": "2026-11-30T14:07:56Z",
+  "test": {
+    "name": "test_parse_label_handles_missing_value",
+    "file": "tests/test_parse.py",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_parse.py::test_parse_label_handles_missing_value",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "expected_baseline": "pass",
+    "expected_failing": "fail"
+  },
+  "environment": {
+    "base_image": "python:3.10-slim",
+    "install": [
+      "pytest==7.4.4"
+    ],
+    "env": {
+      "LC_ALL": "C.UTF-8",
+      "LANG": "C.UTF-8",
+      "TZ": "UTC",
+      "APP_RETRY_COUNT": "3"
+    }
+  },
+  "app_revision": "0eb45f8ba6ab",
+  "result": {
+    "status": "completed",
+    "test_outcome": "pass",
+    "exit_code": 0,
+    "duration_ms": 3435,
+    "runner": "docker",
+    "image_ref": "cfgreplay/bench_python_39_union:3591256e30",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_parse.py::test_parse_label_handles_missing_value",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "note": null
+  },
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.10.22, pytest-7.4.4, pluggy-1.7.0\nrootdir: /work\ncollected 1 item\n\ntests/test_parse.py .                                                    [100%]\n\n============================== 1 passed in 0.01s ===============================",
+  "stderr": "",
+  "snapshot": {
+    "schema_version": 1,
+    "captured_at": "2026-11-30T14:07:55Z",
+    "source": "docker-run",
+    "python": {
+      "version": "3.10.22",
+      "implementation": "CPython",
+      "executable": "/usr/local/bin/python"
+    },
+    "platform": {
+      "image": "python:3.10-slim",
+      "os": "Linux 6.1.189+",
+      "arch": "x86_64"
+    },
+    "packages": {
+      "exceptiongroup": "1.3.2",
+      "iniconfig": "2.3.1",
+      "packaging": "26.3",
+      "pip": "23.0.1",
+      "pluggy": "1.7.0",
+      "pytest": "7.4.4",
+      "setuptools": "79.0.1",
+      "tomli": "2.5.0",
+      "typing-extensions": "4.16.0",
+      "wheel": "0.46.3"
+    },
+    "locale": {
+      "LC_ALL": "C.UTF-8",
+      "LANG": "C.UTF-8",
+      "preferred_encoding": "UTF-8",
+      "setlocale": "en_US.UTF-8"
+    },
+    "timezone": {
+      "TZ": "UTC",
+      "resolved": "UTC"
+    },
+    "settings": {
+      "APP_RETRY_COUNT": "3"
+    }
+  },
+  "snapshot_error": null,
+  "change_id": "CH_PY_310",
+  "change_label": "Use Python 3.10 (baseline image)",
+  "change_kind": "python_version",
+  "log": {
+    "total_lines": 8,
+    "truncated": false,
+    "failed_tests": [],
+    "error_line_refs": [],
+    "summary_line": "============================== 1 passed in 0.01s ===============================",
+    "lines": [
+      {
+        "ref": "L1",
+        "number": 1,
+        "text": "============================= test session starts =============================="
+      },
+      {
+        "ref": "L2",
+        "number": 2,
+        "text": "platform linux -- Python 3.10.22, pytest-7.4.4, pluggy-1.7.0"
+      },
+      {
+        "ref": "L3",
+        "number": 3,
+        "text": "rootdir: /work"
+      },
+      {
+        "ref": "L4",
+        "number": 4,
+        "text": "collected 1 item"
+      },
+      {
+        "ref": "L5",
+        "number": 5,
+        "text": ""
+      },
+      {
+        "ref": "L6",
+        "number": 6,
+        "text": "tests/test_parse.py .                                                    [100%]"
+      },
+      {
+        "ref": "L7",
+        "number": 7,
+        "text": ""
+      },
+      {
+        "ref": "L8",
+        "number": 8,
+        "text": "============================== 1 passed in 0.01s ==============================="
+      }
+    ]
+  },
+  "verdict": "Verified for this test",
+  "verdict_key": "verified",
+  "verification_diff": {
+    "before_label": "Failing env",
+    "after_label": "Verification (Use Python 3.10 (baseline image))",
+    "diffs": [
+      {
+        "id": "D01",
+        "section": "python",
+        "key": "version",
+        "change": "changed",
+        "before": "3.9.25",
+        "after": "3.10.22",
+        "label": "python \u2192 version",
+        "before_display": "3.9.25",
+        "after_display": "3.10.22"
+      },
+      {
+        "id": "D02",
+        "section": "platform",
+        "key": "image",
+        "change": "changed",
+        "before": "python:3.9-slim",
+        "after": "python:3.10-slim",
+        "label": "platform \u2192 image",
+        "before_display": "python:3.9-slim",
+        "after_display": "python:3.10-slim"
+      },
+      {
+        "id": "D03",
+        "section": "packages",
+        "key": "iniconfig",
+        "change": "changed",
+        "before": "2.1.0",
+        "after": "2.3.1",
+        "label": "packages \u2192 iniconfig",
+        "before_display": "2.1.0",
+        "after_display": "2.3.1"
+      },
+      {
+        "id": "D04",
+        "section": "packages",
+        "key": "pluggy",
+        "change": "changed",
+        "before": "1.6.0",
+        "after": "1.7.0",
+        "label": "packages \u2192 pluggy",
+        "before_display": "1.6.0",
+        "after_display": "1.7.0"
+      },
+      {
+        "id": "D05",
+        "section": "packages",
+        "key": "wheel",
+        "change": "changed",
+        "before": "0.45.1",
+        "after": "0.46.3",
+        "label": "packages \u2192 wheel",
+        "before_display": "0.45.1",
+        "after_display": "0.46.3"
+      }
+    ],
+    "summary": {
+      "counts": {
+        "changed": 5,
+        "added": 0,
+        "removed": 0,
+        "unavailable": 0
+      },
+      "total": 5,
+      "material": 5,
+      "text": "5 differences: 5 changed."
+    }
+  }
+}
